@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-11-27T22:33:54+08:00';
+const dataUpdatedAt = '2026-11-30T08:02:49+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -55,8 +55,8 @@ const decemberRotations=[
 }));
 const shadowDialga={
  ...raid('2026-12-02','2027-01-05','暗影帝牙盧卡',{s5:'暗影帝牙盧卡'},'a','12/2 06:00–1/5 22:00（公告輪替期間）'),
- summary:'有機會遇見異色。個別道館實際開場時間以遊戲內為準。',
- links:[['官方 12 月更新',decemberUpdate],['Leek Duck 場次',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/']]
+ summary:'有機會遇見異色。GO Hub 月報列為週末出現，Leek Duck 提供整期輪替區間。實際出現日與開場時間請以遊戲內道館為準。',
+ links:[['官方 12 月更新',decemberUpdate],['Leek Duck 輪替',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/'],['GO Hub 12 月月報','https://pokemongohub.net/post/event/pokemon-go-december-2026-events/']]
 };
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
@@ -321,6 +321,14 @@ events.push(
    other:['活動田野調查可取得神奇糖果。已解鎖的活動 GO Pass 獎勵可領至 12/16 20:00。']
   },links:[['官方繁中公告',championsAnnouncement],['Leek Duck 場次',leekEvents+'pokemon-champions-celebration-event-2026/']]}
 );
+for(const [label,date,time,summary,url] of [
+ ['11 月','2026-12-03','12/3 10:00','11 月 GO Pass 點數累積於 12/1 10:00 結束。','https://pokemongo.com/en/news/go-pass-november-2026'],
+ ['熱帶樂園','2026-12-09','12/9 20:00','熱帶樂園活動與 GO 點數累積於 12/7 20:00 結束。',tropicalAnnouncement],
+ ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
+ ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']
+]){
+ events.push({title:label+' GO Pass 領獎截止',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
+}
 for(const [title,start,end,time,slug] of [
  ['冬季假日','2026-12-22','2026-12-28','12/22 10:00–12/28 20:00','winter-holiday-2026'],
  ['2027 新年活動','2026-12-29','2027-01-04','12/29 10:00–1/4 20:00','new-years-2027']
