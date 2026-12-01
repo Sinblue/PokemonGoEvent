@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-11-30T08:02:49+08:00';
+const dataUpdatedAt = '2026-12-01T22:29:27+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -277,7 +277,7 @@ events.push(
 );
 
 const decemberSources={
- dates:'https://pokemongo.com/news/save-the-date-s25',
+ dates:'https://pokemongo.com/zh-Hant/news/save-the-date-s25',
  community:'https://pokemongo.com/zh-Hant/news/community-day-december-2026',
  meteor:'https://pokemongo.com/news/minior-meteor-showers-2026'
 };
@@ -294,9 +294,6 @@ events.push(
  {title:'黃昏時分的心願 GO Pass 領獎截止',start:'2026-12-02',end:'2026-12-02',kind:'general',time:'12/2 20:00',
   summary:'活動與累積 GO 點數於 11/30 20:00 結束，已解鎖的獎勵須在 12/2 20:00 前領取。',
   links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/twilight-wishes-2026']]},
- {title:'自選路線限時調查',start:'2026-12-15',end:'2026-12-21',kind:'general',time:'12/15 10:00–12/21 20:00',
-  summary:'可從探索、捕捉或對戰選一條路線，各有不同課題與加碼。須在期限前完成課題及領獎，截止時區以領取調查時所在地為準。',
-  links:[['官方公告','https://pokemongo.com/news/choose-your-path-daydream-destinations-2026']]},
  {title:'熱帶樂園',start:'2026-12-01',end:'2026-12-07',kind:'general',time:'12/1 10:00–12/7 20:00',
   sections:{
    debut:['拳海參首次登場，可透過三星團體戰或活動 GO Pass 遇見，並可學會浸水。'],
@@ -313,6 +310,13 @@ events.push(
    raids:['六星極巨對戰：超極巨化千面避役。'],
    other:['付費限時調查與極巨對戰 XP ×2 於 14:00–17:00 生效。調查獎勵為 1 個極巨菇菇、25,000 XP 和 6,400 極巨粒子。']
   },links:[['官方繁中公告',inteleonAnnouncement]]},
+ {title:'複製特別團體戰日',start:'2026-12-19',end:'2026-12-19',kind:'general',time:'12/19 00:00–23:59（團體戰分時段）',
+  summary:'裝甲超夢於 14:00–17:00 登場，捕捉後會學會精神擊破。複製寶可夢在其他指定時段登場。',
+  sections:{
+   bonuses:['12/19 全天旋轉道館轉盤最多可領 6 張免費團體戰入場券。','12/18 18:00–12/20 17:59，遠距團體戰參與上限提高至 20 次。','12/19 付費入場券加碼：道館轉盤入場券最多 14 張、神奇糖果 XL 掉落機率提高、團體戰 XP ×1.5、星星沙子 ×2。'],
+   raids:['約 06:00–14:00、17:00–21:00，一星為複製皮卡丘，三星為複製妙蛙花、複製噴火龍和複製水箭龜。','14:00–17:00，傳說團體戰為裝甲超夢。'],
+   other:['本次活動的裝甲超夢與複製寶可夢均無異色。']
+  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/clone-special-raid-day-2026'],['Leek Duck 場次',leekEvents+'clone-special-raid-day-2026/']]},
  {title:championsTitle,stripName:'Pokémon Champions 聯名',start:'2026-12-08',end:'2026-12-14',kind:'general',time:'12/8 10:00–12/14 20:00',
   sections:{
    bonuses:['寶可補給站遇見變隱龍的機率提高。','活動 GO Pass 1 級解鎖 GO 傳送裝置每小時能量 ×7。10 級解鎖捕捉糖果 ×2，與 12 月社群日加碼無法疊加。20 級每場完成的團體戰額外獲得 3,000 XP，豪華版每日最多可從道館轉盤領 2 張免費入場券。'],
@@ -321,6 +325,15 @@ events.push(
    other:['活動田野調查可取得神奇糖果。已解鎖的活動 GO Pass 獎勵可領至 12/16 20:00。']
   },links:[['官方繁中公告',championsAnnouncement],['Leek Duck 場次',leekEvents+'pokemon-champions-celebration-event-2026/']]}
 );
+for(const [start,end,time] of [
+ ['2026-12-15','2026-12-21','12/15 10:00–12/21 20:00'],
+ ['2027-01-12','2027-01-18','1/12 10:00–1/18 20:00'],
+ ['2027-01-26','2027-02-01','1/26 10:00–2/1 20:00']
+]){
+ events.push({title:'自選路線限時調查',start,end,kind:'general',time,
+  summary:'可從探索、捕捉或對戰選一條路線，各有不同課題與加碼。須在期限前完成課題及領獎，截止時區以領取調查時所在地為準。',
+  links:[['官方公告','https://pokemongo.com/news/choose-your-path-daydream-destinations-2026']]});
+}
 for(const [label,date,time,summary,url] of [
  ['11 月','2026-12-03','12/3 10:00','11 月 GO Pass 點數累積於 12/1 10:00 結束。','https://pokemongo.com/en/news/go-pass-november-2026'],
  ['熱帶樂園','2026-12-09','12/9 20:00','熱帶樂園活動與 GO 點數累積於 12/7 20:00 結束。',tropicalAnnouncement],
@@ -337,14 +350,17 @@ for(const [title,start,end,time,slug] of [
   summary:'官方月報已列活動日期，主打寶可夢與加碼待公布。',
   links:[['官方 12 月更新',decemberUpdate],['Leek Duck 場次',leekEvents+slug+'/']]});
 }
-for(const [day,title,hours,slug] of [
- ['19','團體戰日','14:00–17:00','raid-day'],
- ['26','孵化日','11:00–17:00','hatch-day']
+for(const [date,title,kind,time,url] of [
+ ['2026-12-26','孵化日','general','12/26 11:00–17:00',leekEvents+'hatch-day-december-2026/'],
+ ['2027-01-02','1 月經典社群日','communityDay','1/2 14:00–17:00',leekEvents+'january-communitydayclassic2027/'],
+ ['2027-01-09','極致超級團體戰日','general','1/9 14:00–17:00',leekEvents+'super-mega-raid-day-january-2027/'],
+ ['2027-01-16','1 月社群日','communityDay','1/16 14:00–17:00',leekEvents],
+ ['2027-01-23','極巨對戰日','general','1/23 14:00–17:00',leekEvents],
+ ['2027-01-30','極致超級團體戰日','general','1/30 14:00–17:00',leekEvents]
 ]){
- const start='2026-12-'+day;
- events.push({title,start,end:start,kind:'general',time:'12/'+Number(day)+' '+hours+'（Leek Duck，官方時間待確認）',
+ events.push({title,start:date,end:date,kind,time:time+'（Leek Duck，官方時間待確認）',
   summary:'官方已公布日期，主打寶可夢與加碼待公布。',
-  links:[['官方日期公告',decemberSources.dates],['Leek Duck','https://leekduck.com/events/'+slug+'-december-2026/']]});
+  links:[['官方日期公告',decemberSources.dates],['Leek Duck',url]]});
 }
 events.push({title:'小隕星流星雨：雙子座',start:'2026-12-11',end:'2026-12-16',kind:'general',time:'12/11 17:00–12/16 23:59',links:[['官方公告',decemberSources.meteor]],sections:{
  debut:['北半球與南半球各有一種小隕星核心顏色首次登場，顏色待公布。'],
@@ -542,6 +558,13 @@ const shadowLowCP=[["暗影波皇子","868–972","1086–1215","下雨",948,118
  ...addCP(name,lv20,lv25,weather,currentRaids),purifyCP:{lv20:cp20,lv25:cp25}
 }));
 const tables={
+ '複製特別團體戰日':[
+  addCP('裝甲超夢','1740–1821','2175–2276','強風',leekEvents+'clone-special-raid-day-2026/'),
+  addCP('複製皮卡丘','493–536','616–670','下雨',leekEvents+'clone-special-raid-day-2026/'),
+  addCP('複製妙蛙花','1480–1554','1851–1943','晴天／陰天',leekEvents+'clone-special-raid-day-2026/'),
+  addCP('複製噴火龍','1574–1651','1968–2064','晴天／強風',leekEvents+'clone-special-raid-day-2026/'),
+  addCP('複製水箭龜','1338–1409','1673–1761','下雨',leekEvents+'clone-special-raid-day-2026/')
+ ],
  '熱帶樂園':[
   addCP('地鼠（阿羅拉的樣子）','352–389','440–486','晴天／下雪',hub+'50-Alola/iv-chart'),
   addCP('輕飄飄（雌性／雄性）','668–718','835–898','下雨／霧',leekEvents+'tropical-paradise-2026/'),
