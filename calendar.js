@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-01T22:29:27+08:00';
+const dataUpdatedAt = '2026-12-02T20:08:53+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -19,7 +19,12 @@ const championsRotation='聯名傳說輪替';
 const championsRaidLineup='拉帝亞斯、拉帝歐斯、席多藍恩、勾帕路翁、代拉基翁、畢力吉翁、雷吉艾勒奇、雷吉鐸拉戈';
 const sources=[['Pokémon GO Hub','https://pokemongohub.net/post/guide/current-go-raids/'],['巴哈姆特 11 月活動首樓','https://forum.gamer.com.tw/C.php?bsn=29659&snA=49328&tnum=2']];
 const raid=(start,end,title,bosses,color,time)=>({start,end,title,short:title,bosses,color,time,raid:true,links:sources});
-const lowShadow={title:'低星暗影團體戰',summary:'已收錄這批頭目，換檔日期待確認。',bosses:{s3:'暗影波皇子、暗影長毛豬、暗影蚊香君',s1:'暗影幼基拉斯、暗影水躍魚、暗影幕下力士、暗影頭蓋龍'},links:sources};
+const lowShadow={
+ title:'低星暗影團體戰',
+ summary:'12/2 查核的現行一星與三星暗影團體戰頭目。下次換檔日期待確認。',
+ bosses:{s3:'暗影大岩蛇、暗影拉普拉斯、暗影驚角鹿',s1:'暗影迷你龍、暗影刺球仙人掌、暗影好啦魷'},
+ links:[['Leek Duck 當期陣容','https://leekduck.com/raid-bosses/'],['GO Hub 當期陣容','https://pokemongohub.net/post/guide/current-go-raids/']]
+};
 const rotations=[
  ['2026-10-28','2026-11-03','騎拉帝納（起源）',{five:'騎拉帝納（起源形態）'}],
  ['2026-11-04','2026-11-08','騎拉帝納（別種）',{five:'騎拉帝納（別種形態）'}],
@@ -54,9 +59,9 @@ const decemberRotations=[
  ...raid(start,end,five,{five,mega},index%2?'a':'b',time),links:decemberLinks
 }));
 const shadowDialga={
- ...raid('2026-12-02','2027-01-05','暗影帝牙盧卡',{s5:'暗影帝牙盧卡'},'a','12/2 06:00–1/5 22:00（公告輪替期間）'),
- summary:'有機會遇見異色。GO Hub 月報列為週末出現，Leek Duck 提供整期輪替區間。實際出現日與開場時間請以遊戲內道館為準。',
- links:[['官方 12 月更新',decemberUpdate],['Leek Duck 輪替',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/'],['GO Hub 12 月月報','https://pokemongohub.net/post/event/pokemon-go-december-2026-events/']]
+ ...raid('2026-12-02','2027-01-05','暗影帝牙盧卡',{s5:'暗影帝牙盧卡'},'a','12/2 06:00–1/5（輪替截止時間待確認）'),
+ summary:'有機會遇見異色。GO Hub 月報列為週末出現。Leek Duck 個別場次列 1/5 22:00 結束，當期陣容頁列 1/5 20:00。實際出現日與開場時間請以遊戲內道館為準。',
+ links:[['官方 12 月更新',decemberUpdate],['Leek Duck 輪替',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/'],['Leek Duck 當期陣容','https://leekduck.com/raid-bosses/'],['GO Hub 12 月月報','https://pokemongohub.net/post/event/pokemon-go-december-2026-events/']]
 };
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
@@ -554,7 +559,14 @@ const lowTier=[
 ].map(row=>addCP(...row,currentRaids));
 const maxCP=(name,cp,id)=>addCP('極巨化'+name,cp,null,null,hub+id+'-Dynamax');
 const machop=maxCP('腕力','678–730',66);
-const shadowLowCP=[["暗影波皇子","868–972","1086–1215","下雨",948,1186],["暗影長毛豬","1217–1340","1521–1675","下雪／晴天",1312,1640],["暗影蚊香君","716–811","895–1013","下雨",789,987],["暗影幼基拉斯","513–594","642–743","局部多雲／晴天",576,720],["暗影水躍魚","560–644","700–805","下雨",625,781],["暗影幕下力士","391–467","489–583","陰天",449,562],["暗影頭蓋龍","922–1040","1153–1300","局部多雲",1013,1267]].map(([name,lv20,lv25,weather,cp20,cp25])=>({
+const shadowLowCP=[
+ ['暗影大岩蛇','541–629','677–787','局部多雲／晴天',609,762],
+ ['暗影拉普拉斯','1377–1509','1721–1886','下雨／下雪',1479,1849],
+ ['暗影驚角鹿','1118–1236','1398–1546','局部多雲',1210,1512],
+ ['暗影迷你龍','495–574','618–717','強風',556,695],
+ ['暗影刺球仙人掌','618–709','773–887','晴天',689,861],
+ ['暗影好啦魷','453–529','567–662','霧／強風',512,640]
+].map(([name,lv20,lv25,weather,cp20,cp25])=>({
  ...addCP(name,lv20,lv25,weather,currentRaids),purifyCP:{lv20:cp20,lv25:cp25}
 }));
 const tables={
