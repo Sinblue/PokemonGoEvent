@@ -65,7 +65,7 @@ const shadowDialga={
 };
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
- previous[1],{...previous[3],kind:'general',title:'皮可西極致超級團體戰日',stripName:'皮可西團體戰日'}];
+ previous[1],{...previous[3],kind:'general',title:'皮可西極致超級團體戰日',stripName:'皮可西團體戰日',mobileShortName:'超級皮可西'}];
 
 
 const tierLabels={five:'5★',low:'3★／1★',s5:'暗影 5★',mega:'超級'};
@@ -163,7 +163,7 @@ const add = (date,days) => new Date(date.getTime()+days*86400000);
 const taipeiToday = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
 let anchor = parse(taipeiToday);
 const mobileView = document.documentElement.dataset.layout === 'mobile';
-let mode = mobileView ? 'week' : 'month';
+let mode = 'month';
 const label = date => dateKey(date).slice(5).replace('-','/');
 
 const filter=$('filter');
@@ -290,13 +290,13 @@ events.push(
  {title:'GO Pass：12 月',start:'2026-12-01',end:'2027-01-05',kind:'general',time:'12/1 10:00–1/5 10:00',
   summary:'免費路線可遇見酋雷姆，有機會遇見異色。已解鎖獎勵須於 1/7 10:00 前領取。豪華版達 20 級可領限時孵化器，有效至 1/12 10:00。',
   links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']]},
- {title:'Daydream Destinations 新賽季開始',start:'2026-12-01',end:'2026-12-01',kind:'general',time:'12/1 10:00',
+ {title:'Daydream Destinations 新賽季開始',mobileShortName:'新賽季',start:'2026-12-01',end:'2026-12-01',kind:'general',time:'12/1 10:00',
   summary:'本賽季至 2027/3/1 10:00。超極巨化千面避役於 12/5 的極巨對戰日登場，超極巨化顫弦蠑螈的日期待公布。',
   links:[['官方賽季公告','https://pokemongo.com/seasons/daydream-destinations']]},
  {title:'GO 對戰聯盟新賽季首週',start:'2026-12-02',end:'2026-12-09',kind:'general',time:'12/2 05:00–12/9 05:00',
   summary:'超級聯盟、高級聯盟與大師聯盟皆開放超級進化寶可夢。勝場獎勵星星沙子 ×4，不含每組對戰結算獎勵。',
   links:[['官方對戰聯盟公告','https://pokemongo.com/news/go-battle-league-daydream-destinations']]},
- {title:'黃昏時分的心願 GO Pass 領獎截止',start:'2026-12-02',end:'2026-12-02',kind:'general',time:'12/2 20:00',
+ {title:'黃昏時分的心願 GO Pass 領獎截止',mobileShortName:'黃昏領獎',start:'2026-12-02',end:'2026-12-02',kind:'general',time:'12/2 20:00',
   summary:'活動與累積 GO 點數於 11/30 20:00 結束，已解鎖的獎勵須在 12/2 20:00 前領取。',
   links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/twilight-wishes-2026']]},
  {title:'熱帶樂園',start:'2026-12-01',end:'2026-12-07',kind:'general',time:'12/1 10:00–12/7 20:00',
@@ -308,14 +308,14 @@ events.push(
    raids:['一星：地鼠（阿羅拉的樣子）*、輕飄飄（雌性）*、輕飄飄（雄性）*、沙丘娃*。','三星：拳海參*。','* 有機會遇見異色。'],
    other:['超級呆殼獸可從頂尖級提升至超級頂尖級，並可學會潑冷水＋。部分活動田野調查可獲得呆殼獸超級能量。','活動 GO Pass 獎勵可領至 12/9 20:00。']
   },links:[['官方繁中公告',tropicalAnnouncement],['Leek Duck 場次',leekEvents+'tropical-paradise-2026/']]},
- {title:'超極巨化千面避役極巨對戰日',stripName:'千面避役極巨對戰日',start:'2026-12-05',end:'2026-12-05',kind:'general',time:'12/5 14:00–17:00',
+ {title:'超極巨化千面避役極巨對戰日',stripName:'千面避役極巨對戰日',mobileShortName:'極巨千面避役',start:'2026-12-05',end:'2026-12-05',kind:'general',time:'12/5 14:00–17:00',
   sections:{
    shiny:['異色超極巨化千面避役首次開放。'],
    bonuses:['活動期間，能量點增加、刷新更頻繁，能量點極巨粒子 ×8，蒐集上限 1,600，當日最多可進行 3 次特殊交換。','12/5 00:00–17:00，探索獲得極巨粒子 ×2，領取所需探索距離降至 1/4，適用條件見官方公告。','12/5 08:00–12/6 12:00，遠距團體戰上限提高至 20。'],
    raids:['六星極巨對戰：超極巨化千面避役。'],
    other:['付費限時調查與極巨對戰 XP ×2 於 14:00–17:00 生效。調查獎勵為 1 個極巨菇菇、25,000 XP 和 6,400 極巨粒子。']
   },links:[['官方繁中公告',inteleonAnnouncement]]},
- {title:'複製特別團體戰日',start:'2026-12-19',end:'2026-12-19',kind:'general',time:'12/19 00:00–23:59（團體戰分時段）',
+ {title:'複製特別團體戰日',mobileShortName:'複製團戰',start:'2026-12-19',end:'2026-12-19',kind:'general',time:'12/19 00:00–23:59（團體戰分時段）',
   summary:'裝甲超夢於 14:00–17:00 登場，捕捉後會學會精神擊破。複製寶可夢在其他指定時段登場。',
   sections:{
    bonuses:['12/19 全天旋轉道館轉盤最多可領 6 張免費團體戰入場券。','12/18 18:00–12/20 17:59，遠距團體戰參與上限提高至 20 次。','12/19 付費入場券加碼：道館轉盤入場券最多 14 張、神奇糖果 XL 掉落機率提高、團體戰 XP ×1.5、星星沙子 ×2。'],
@@ -345,7 +345,7 @@ for(const [label,date,time,summary,url] of [
  ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
  ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']
 ]){
- events.push({title:label+' GO Pass 領獎截止',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
+ events.push({title:label+' GO Pass 領獎截止',mobileShortName:label+'領獎',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
 }
 for(const [title,start,end,time,slug] of [
  ['冬季假日','2026-12-22','2026-12-28','12/22 10:00–12/28 20:00','winter-holiday-2026'],
@@ -432,12 +432,12 @@ const visible=item=>!hiddenGroups.has(groupOf(item))&&
  (!filter.value||groupOf(item)===filter.value||Boolean(item.bosses?.[filter.value]));
 
 const range=item=>item.time||label(parse(item.start))+(item.start===item.end?'':'–'+label(parse(item.end)));
+const mobileMonthName=item=>item.tier==='low' ? (item.stripName||item.title) : item.title;
 function button(item,index,extra='',style='',agenda=false){
- const name=item.stripName||item.title;
  const compact = mobileView && extra.includes(' span');
- const caption = compact ? (item.stripName || item.short || name) : name;
+ const name = compact ? mobileMonthName(item) : (item.stripName||item.title);
  const badge=!compact && item.tier&&item.tier!=='low'?'<span class="tier">'+tierLabels[item.tier]+'</span>':'';
- return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+range(item)+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+range(item)+'">'+badge+caption+(agenda?' · '+range(item):'')+'</button>';
+ return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+range(item)+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+range(item)+'">'+badge+name+(agenda?' · '+range(item):'')+'</button>';
 }
 function weekRow(start,month){
  const dates=Array.from({length:7},(_,i)=>add(start,i));
@@ -509,7 +509,25 @@ function renderMobileMonth() {
  const items = dayItems(selected);
  $('calendar').innerHTML = '<div class="phone-month">'+weeks.join('')+'</div><h3>'+label(anchor)+' 活動</h3>'+
   (items.length ? '<ul class="agenda">'+items.map(({item,index})=>'<li>'+button(item,index,'','',true)+'</li>').join('')+'</ul>' : '<p>這天沒有符合的活動。</p>');
+ fitMobileMonthNames();
 }
+function fitMobileMonthNames() {
+ const bars = [...$('calendar').querySelectorAll('.phone-month .event.span')];
+ for (const bar of bars) {
+  bar.textContent = mobileMonthName(events[Number(bar.dataset.event)]);
+ }
+ const clippedBars = bars.filter(bar=>bar.scrollWidth>bar.clientWidth);
+ for (const bar of clippedBars) {
+  const item = events[Number(bar.dataset.event)];
+  const name = bar.textContent;
+  const shortForm = name
+   .replace(/^(超極巨)(?:化)?(.+)極巨對戰日$/u, '$1$2')
+   .replace(/^(.+)極致超級團體戰日$/u, '超級$1')
+   .replace(/^極巨化/u, '極巨');
+  bar.textContent = item.mobileShortName || (shortForm!==name ? shortForm : (item.stripName || item.short || name));
+ }
+}
+if (mobileView) window.addEventListener('resize',fitMobileMonthNames);
 function shift(direction){
  anchor=mode==='week'?add(anchor,7*direction):new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+direction,1));
  render();
