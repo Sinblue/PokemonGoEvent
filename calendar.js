@@ -345,7 +345,7 @@ for(const [label,date,time,summary,url] of [
  ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
  ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']
 ]){
- events.push({title:label+' GO Pass 領獎截止',mobileShortName:label+'領獎',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
+ events.push({title:label+' GO Pass 領獎截止',mobileShortName:label.endsWith(' 月')?'Pass 領獎':label+'領獎',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
 }
 for(const [title,start,end,time,slug] of [
  ['冬季假日','2026-12-22','2026-12-28','12/22 10:00–12/28 20:00','winter-holiday-2026'],
@@ -433,11 +433,16 @@ const visible=item=>!hiddenGroups.has(groupOf(item))&&
 
 const range=item=>item.time||label(parse(item.start))+(item.start===item.end?'':'–'+label(parse(item.end)));
 const mobileMonthName=item=>item.tier==='low' ? (item.stripName||item.title) : item.title;
+function mobileMonthLabel(name, item) {
+ const label = name.replace(/^(?:1[0-2]|0?[1-9])\s*月\s*/u, '');
+ return item.kind==='communityDay' ? label.replace(/\s*[｜|]\s*\d{1,2}\/\d{1,2}$/u, '') : label;
+}
 function button(item,index,extra='',style='',agenda=false){
  const compact = mobileView && extra.includes(' span');
  const name = compact ? mobileMonthName(item) : (item.stripName||item.title);
  const badge=!compact && item.tier&&item.tier!=='low'?'<span class="tier">'+tierLabels[item.tier]+'</span>':'';
- return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+range(item)+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+range(item)+'">'+badge+name+(agenda?' · '+range(item):'')+'</button>';
+ const caption = compact ? '<span class="phone-event-label">'+mobileMonthLabel(name,item)+'</span>' : name;
+ return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+range(item)+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+range(item)+'">'+badge+caption+(agenda?' · '+range(item):'')+'</button>';
 }
 function weekRow(start,month){
  const dates=Array.from({length:7},(_,i)=>add(start,i));
@@ -512,19 +517,23 @@ function renderMobileMonth() {
  fitMobileMonthNames();
 }
 function fitMobileMonthNames() {
- const bars = [...$('calendar').querySelectorAll('.phone-month .event.span')];
- for (const bar of bars) {
-  bar.textContent = mobileMonthName(events[Number(bar.dataset.event)]);
+ const labels = [...$('calendar').querySelectorAll('.phone-event-label')];
+ for (const label of labels) {
+  const item = events[Number(label.parentElement.dataset.event)];
+  label.textContent = mobileMonthLabel(mobileMonthName(item),item);
+  label.classList.add('measuring');
  }
- const clippedBars = bars.filter(bar=>bar.scrollWidth>bar.clientWidth);
- for (const bar of clippedBars) {
-  const item = events[Number(bar.dataset.event)];
-  const name = bar.textContent;
+ const clippedLabels = labels.filter(label=>label.scrollWidth>label.clientWidth);
+ for (const label of labels) label.classList.remove('measuring');
+ for (const label of clippedLabels) {
+  const item = events[Number(label.parentElement.dataset.event)];
+  const name = mobileMonthName(item);
   const shortForm = name
    .replace(/^(超極巨)(?:化)?(.+)極巨對戰日$/u, '$1$2')
    .replace(/^(.+)極致超級團體戰日$/u, '超級$1')
    .replace(/^極巨化/u, '極巨');
-  bar.textContent = item.mobileShortName || (shortForm!==name ? shortForm : (item.stripName || item.short || name));
+  const shortName = item.mobileShortName || (shortForm!==name ? shortForm : (item.stripName || item.short || name));
+  label.textContent = mobileMonthLabel(shortName,item);
  }
 }
 if (mobileView) window.addEventListener('resize',fitMobileMonthNames);
