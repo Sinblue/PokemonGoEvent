@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-02T20:08:53+08:00';
+const dataUpdatedAt = '2026-12-04T21:38:18+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -14,6 +14,7 @@ const therianRaidBosses='龍捲雲／雷電雲／土地雲（靈獸形態）';
 const tropicalAnnouncement='https://pokemongo.com/zh-Hant/news/tropical-paradise-2026';
 const inteleonAnnouncement='https://pokemongo.com/zh-Hant/news/gigantamax-inteleon-max-battle-day-2026';
 const championsAnnouncement='https://pokemongo.com/zh-Hant/news/pokemon-champions-celebration-event-2026';
+const winterHolidayAnnouncement='https://pokemongo.com/zh-Hant/news/winter-holiday-2026';
 const championsTitle='《Pokémon Champions》聯名活動';
 const championsRotation='聯名傳說輪替';
 const championsRaidLineup='拉帝亞斯、拉帝歐斯、席多藍恩、勾帕路翁、代拉基翁、畢力吉翁、雷吉艾勒奇、雷吉鐸拉戈';
@@ -328,7 +329,22 @@ events.push(
    wild:['可遇見小火龍*、姆克兒*、敲音猴*，也有機會遇見阿勃梭魯*、圓陸鯊*。','* 有機會遇見異色。'],
    raids:['一星：寶貝龍、火斑喵、涼脊龍。','三星：雷丘、烈咬陸鯊、轟擂金剛猩。','12/9–12/15 傳說輪替：'+championsRaidLineup+'。每日陣容待公布。特別背卡僅可於聯名活動期間取得。'],
    other:['活動田野調查可取得神奇糖果。已解鎖的活動 GO Pass 獎勵可領至 12/16 20:00。']
-  },links:[['官方繁中公告',championsAnnouncement],['Leek Duck 場次',leekEvents+'pokemon-champions-celebration-event-2026/']]}
+  },links:[['官方繁中公告',championsAnnouncement],['Leek Duck 場次',leekEvents+'pokemon-champions-celebration-event-2026/']]},
+ {title:'冬日假期',start:'2026-12-22',end:'2026-12-28',kind:'general',time:'12/22 10:00–12/28 20:00',
+  sections:{
+   debut:['假日服飾蔓藤怪與帕底亞烏波可在野外遇見，假日服飾巨蔓藤與土王會在三星團體戰登場。四種新造型皆有機會遇見異色。'],
+   shiny:['異色小炭仔首次開放，可透過一星團體戰遇見。'],
+   bonuses:['活動 GO Pass 1 級解鎖孵蛋距離減半，豪華版開禮物可得雙倍星星沙子。20 級解鎖團體戰 XP ×1.5，豪華版每日可從道館轉盤多領 1 張免費入場券。','12/25 10:00 起追加 Pass 課題。12/26 00:00 至 12/28 20:00，GO 點數不限每日累積量。'],
+   wild:['野外可遇見戴蝴蝶結的信使鳥*、迷你冰*、幾何雪花* 等，也有機會遇見假日服飾蔓藤怪*與帕底亞烏波*。','* 有機會遇見異色。'],
+   raids:['一星：假日服飾咚咚鼠*、假日服飾毛辮羊*、小炭仔*。','三星：節慶裝飾樹才怪*、假日服飾巨蔓藤*、節慶裝飾蟲電寶*、假日服飾土王*。','* 有機會遇見異色。巨蔓藤與土王的捕獲 CP 以同種一般型態數值供參考。'],
+   other:['超級冰鬼護可提升至超級頂尖級，並可學會冰凍光束＋。部分活動田野調查會給予冰鬼護超級能量。','活動 GO Pass 獎勵可領至 12/30 20:00。']
+  },links:[['官方繁中公告',winterHolidayAnnouncement],['Leek Duck 場次',leekEvents+'winter-holiday-2026/']]},
+ {title:'鈴鐺響孵化日',mobileShortName:'鈴鐺響孵化',start:'2026-12-26',end:'2026-12-26',kind:'general',time:'12/26 11:00–17:00',
+  summary:'鈴鐺響更常從 2 公里蛋孵出，異色孵出機率提高，旋轉寶可補給站也更容易拿到 2 公里蛋。',
+  sections:{
+   bonuses:['孵蛋糖果 ×2，孵蛋距離減半。付費票的孵蛋距離為 1/4。這些孵蛋加碼與其他活動或 GO Pass 加碼無法疊加。'],
+   other:['免費限時調查獎勵為孵化器與 XP。付費限時調查含星星碎片與 2 個超級孵化器。兩種調查都須在 12/26 17:00 前完成並領獎。']
+  },links:[['官方公告','https://pokemongo.com/news/chingling-hatch-day-2026']]}
 );
 for(const [start,end,time] of [
  ['2026-12-15','2026-12-21','12/15 10:00–12/21 20:00'],
@@ -343,20 +359,15 @@ for(const [label,date,time,summary,url] of [
  ['11 月','2026-12-03','12/3 10:00','11 月 GO Pass 點數累積於 12/1 10:00 結束。','https://pokemongo.com/en/news/go-pass-november-2026'],
  ['熱帶樂園','2026-12-09','12/9 20:00','熱帶樂園活動與 GO 點數累積於 12/7 20:00 結束。',tropicalAnnouncement],
  ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
+ ['冬日假期','2026-12-30','12/30 20:00','冬日假期活動與 GO 點數累積於 12/28 20:00 結束。',winterHolidayAnnouncement],
  ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']
 ]){
  events.push({title:label+' GO Pass 領獎截止',mobileShortName:label.endsWith(' 月')?'Pass 領獎':label+'領獎',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
 }
-for(const [title,start,end,time,slug] of [
- ['冬季假日','2026-12-22','2026-12-28','12/22 10:00–12/28 20:00','winter-holiday-2026'],
- ['2027 新年活動','2026-12-29','2027-01-04','12/29 10:00–1/4 20:00','new-years-2027']
-]){
- events.push({title,start,end,kind:'general',time:time+'（Leek Duck）',
-  summary:'官方月報已列活動日期，主打寶可夢與加碼待公布。',
-  links:[['官方 12 月更新',decemberUpdate],['Leek Duck 場次',leekEvents+slug+'/']]});
-}
+events.push({title:'2027 新年活動',start:'2026-12-29',end:'2027-01-04',kind:'general',time:'12/29 10:00–1/4 20:00（Leek Duck）',
+ summary:'官方月報已列活動日期，主打寶可夢與加碼待公布。',
+ links:[['官方 12 月更新',decemberUpdate],['Leek Duck 場次',leekEvents+'new-years-2027/']]});
 for(const [date,title,kind,time,url] of [
- ['2026-12-26','孵化日','general','12/26 11:00–17:00',leekEvents+'hatch-day-december-2026/'],
  ['2027-01-02','1 月經典社群日','communityDay','1/2 14:00–17:00',leekEvents+'january-communitydayclassic2027/'],
  ['2027-01-09','極致超級團體戰日','general','1/9 14:00–17:00',leekEvents+'super-mega-raid-day-january-2027/'],
  ['2027-01-16','1 月社群日','communityDay','1/16 14:00–17:00',leekEvents],
@@ -597,6 +608,15 @@ const shadowLowCP=[
  ...addCP(name,lv20,lv25,weather,currentRaids),purifyCP:{lv20:cp20,lv25:cp25}
 }));
 const tables={
+ '冬日假期':[
+  addCP('假日服飾咚咚鼠','991–1051','1239–1315','下雨／陰天',hub+'702/iv-chart'),
+  addCP('假日服飾毛辮羊','366–403','457–504','局部多雲',hub+'831/iv-chart'),
+  addCP('小炭仔','315–349','393–437','局部多雲',hub+'837/iv-chart'),
+  addCP('節慶裝飾樹才怪','1162–1227','1452–1534','局部多雲',hub+'185/iv-chart'),
+  addCP('假日服飾巨蔓藤','1653–1731','2067–2164','晴天',hub+'465/iv-chart'),
+  addCP('節慶裝飾蟲電寶','912–970','1140–1212','下雨',hub+'737/iv-chart'),
+  addCP('假日服飾土王','1051–1115','1313–1394','陰天／晴天',hub+'980/iv-chart')
+ ],
  '複製特別團體戰日':[
   addCP('裝甲超夢','1740–1821','2175–2276','強風',leekEvents+'clone-special-raid-day-2026/'),
   addCP('複製皮卡丘','493–536','616–670','下雨',leekEvents+'clone-special-raid-day-2026/'),
