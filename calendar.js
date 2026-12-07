@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-04T21:38:18+08:00';
+const dataUpdatedAt = '2026-12-07T07:58:48+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -392,7 +392,7 @@ for(const [day,lineup] of decemberLineups){
  events.push({title:'12 月社群日｜12/'+day,start,end:start,kind:'communityDay',time:'12/'+day+' 14:00–17:00',links:[['官方繁中公告',decemberSources.community]],sections:{
  bonuses:['每日 14:00–17:00：捕捉 XP、糖果與星星沙子 ×2，孵蛋距離減半。等級 31 以上捕捉獲得糖果 XL 的機率 ×2，普通薰香延長至 3 小時。','12/12 09:00–12/13 21:00：誘餌模組延長至 1 小時、每天最多 2 次特殊交換、交換星星沙子減半。'],
  wild:['14:00–17:00 主打：'+lineup,'兩天 09:00–21:00 都可能遇到本次主打寶可夢。','*運氣好的話，還有機會遇見異色寶可夢喔！'],
- other:['異色機率比照各寶可夢原本的社群日。','特殊背卡：活動期間有機會遇見帶背卡的寶可夢，付費特殊調查也有背卡遭遇。','限定招式：12/12 09:00–12/13 21:00 進化可取得對應招式，完整對照見官方公告。']
+ other:['異色機率比照各寶可夢原本的社群日。','特殊背卡：活動期間有機會遇見帶背卡的寶可夢，付費特殊調查也有背卡遭遇。','限定招式：12/12 09:00–12/13 21:00 進化可取得對應招式，完整對照見官方公告。','同一時段內，以劈斬司令為夥伴擊敗 1 隻惡屬性或鋼屬性團體戰頭目，就能將牠進化成會使用「仆斬」的仆斬將軍。12/13 21:00 恢復原本的進化條件。']
  }});
 }
 for(const item of events){
