@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-10T21:07:19+08:00';
+const dataUpdatedAt = '2026-12-14T07:55:57+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -15,6 +15,7 @@ const tropicalAnnouncement='https://pokemongo.com/zh-Hant/news/tropical-paradise
 const inteleonAnnouncement='https://pokemongo.com/zh-Hant/news/gigantamax-inteleon-max-battle-day-2026';
 const championsAnnouncement='https://pokemongo.com/zh-Hant/news/pokemon-champions-celebration-event-2026';
 const winterHolidayAnnouncement='https://pokemongo.com/zh-Hant/news/winter-holiday-2026';
+const cloneRaidDayAnnouncement='https://pokemongo.com/zh-Hant/news/clone-special-raid-day-2026';
 const championsTitle='《Pokémon Champions》聯名活動';
 const championsRotation='聯名傳說輪替';
 const championsRaidLineup='拉帝亞斯、拉帝歐斯、席多藍恩、勾帕路翁、代拉基翁、畢力吉翁、雷吉艾勒奇、雷吉鐸拉戈';
@@ -87,7 +88,15 @@ const events=groupedEvents.flatMap(item=>{
  if(Object.keys(bosses).length){
   bands.push({...item,tier:'low',color:'low',stripName:Object.entries(bosses).map(([tier,boss])=>(tier==='three'?'3★ ':'1★ ')+boss).join('　｜　'),title:'三星／一星團體戰',bosses,cp:undefined,community:undefined});
  }
- return bands;
+ return bands.flatMap(band=>{
+  if(!['five','mega','s5'].includes(band.tier)||band.start>='2026-12-19'||band.end<='2026-12-19')return [band];
+  const [startTime,endTime]=band.time.split('–');
+  const links=[...band.links,['12/19 輪替暫停公告',cloneRaidDayAnnouncement]];
+  return [
+   {...band,end:'2026-12-18',time:startTime+'–12/18（12/19 暫停）',links},
+   {...band,start:'2026-12-20',time:'12/20–'+endTime+'（12/19 暫停）',links}
+  ];
+ });
 });
 const championsFiveStar=events.find(item=>item.title===championsRotation);
 championsFiveStar.summary=championsRaidLineup+'於這一週排程輪替，每日陣容待公布。聯名特別背卡僅在 12/14 20:00 活動結束前可取得。';
@@ -321,8 +330,8 @@ events.push(
   sections:{
    bonuses:['12/19 全天旋轉道館轉盤最多可領 6 張免費團體戰入場券。','12/18 18:00–12/20 17:59，遠距團體戰參與上限提高至 20 次。','12/19 付費入場券加碼：道館轉盤入場券最多 14 張、神奇糖果 XL 掉落機率提高、團體戰 XP ×1.5、星星沙子 ×2。'],
    raids:['約 06:00–14:00、17:00–21:00，一星為複製皮卡丘，三星為複製妙蛙花、複製噴火龍和複製水箭龜。','14:00–17:00，傳說團體戰為裝甲超夢。'],
-   other:['本次活動的裝甲超夢與複製寶可夢均無異色。']
-  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/clone-special-raid-day-2026'],['Leek Duck 場次',leekEvents+'clone-special-raid-day-2026/']]},
+   other:['本次活動的裝甲超夢與複製寶可夢均無異色。','12/19 暫停當季傳說、超級及暗影團體戰。']
+  },links:[['官方繁中公告',cloneRaidDayAnnouncement],['Leek Duck 場次',leekEvents+'clone-special-raid-day-2026/']]},
  {title:championsTitle,stripName:'Pokémon Champions 聯名',start:'2026-12-08',end:'2026-12-14',kind:'general',time:'12/8 10:00–12/14 20:00',
   sections:{
    bonuses:['寶可補給站遇見變隱龍的機率提高。','活動 GO Pass 1 級解鎖 GO 傳送裝置每小時能量 ×7。10 級解鎖捕捉糖果 ×2，與 12 月社群日加碼無法疊加。20 級每場完成的團體戰額外獲得 3,000 XP，豪華版每日最多可從道館轉盤領 2 張免費入場券。'],
@@ -382,7 +391,7 @@ for(const [date,title,kind,time,url] of [
   links:[['官方日期公告',decemberSources.dates],['Leek Duck',url]]});
 }
 events.push({title:'小隕星流星雨：雙子座',start:'2026-12-11',end:'2026-12-16',kind:'general',time:'12/11 17:00–12/16 23:59',links:[['官方公告',decemberSources.meteor],['Leek Duck 場次',leekEvents+'minior-showers-geminids-2026/']],sections:{
- debut:['北半球與南半球各有一種小隕星核心顏色首次登場，顏色待公布。'],
+ debut:['台灣等北半球地區首度登場的是小隕星（紅色核心），南半球則是小隕星（藍色核心）。'],
  bonuses:['捕捉小隕星可獲得更多星星沙子，Leek Duck 列為每隻 1,000。'],
  wild:['每天 17:00–21:00，野外遇見小隕星的機會提高。其他活動重疊時，小隕星可能暫停出現。']
 }});
