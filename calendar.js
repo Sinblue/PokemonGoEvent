@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-14T07:55:57+08:00';
+const dataUpdatedAt = '2026-12-15T20:02:48+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -10,6 +10,10 @@ const categories={five:'5 星團體戰',three:'3 星團體戰',one:'1 星團體�
 const decemberUpdate='https://pokemongo.com/zh-Hant/news/monthly-content-update-dec2026';
 const leekEvents='https://leekduck.com/events/';
 const decemberLinks=[['官方 12 月更新',decemberUpdate],['Leek Duck 時段',leekEvents]];
+const januaryUpdate='https://www.pokemongo.com/news/monthly-content-update-jan2027';
+const januarySchedule='https://pokemongohub.net/post/event/pokemon-go-january-2027-events/';
+const januaryLinks=[['官方 1 月更新',januaryUpdate],['GO Hub 1 月時程',januarySchedule],['Leek Duck 時程',leekEvents]];
+const johtoRaidBosses='雷公／炎帝／水君';
 const therianRaidBosses='龍捲雲／雷電雲／土地雲（靈獸形態）';
 const tropicalAnnouncement='https://pokemongo.com/zh-Hant/news/tropical-paradise-2026';
 const inteleonAnnouncement='https://pokemongo.com/zh-Hant/news/gigantamax-inteleon-max-battle-day-2026';
@@ -67,6 +71,14 @@ const shadowDialga={
 };
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
+ ...[
+  ['2027-01-06','2027-01-12',null,'超級拉帝歐斯','1/6 06:00–1/12 22:00'],
+  ['2027-01-13','2027-01-19',null,'超級拉帝亞斯','1/13 06:00–1/19 22:00'],
+  ['2027-01-20','2027-01-26',johtoRaidBosses,'超級大嘴娃','1/20 06:00–1/26 22:00'],
+  ['2027-01-27','2027-02-02','萊希拉姆','超級大鋼蛇','1/27 06:00–2/2 22:00']
+ ].map(([start,end,five,mega,time],index)=>({...raid(start,end,five||mega,{five,mega},index%2?'b':'a',time),links:januaryLinks})),
+ {...raid('2027-01-06','2027-02-02','暗影帕路奇亞',{s5:'暗影帕路奇亞'},'b','1/6 06:00–2/2 22:00'),
+  summary:'五星暗影團體戰輪替，有機會遇見異色。',links:januaryLinks},
  previous[1],{...previous[3],kind:'general',title:'皮可西極致超級團體戰日',stripName:'皮可西團體戰日',mobileShortName:'超級皮可西'}];
 
 
@@ -115,7 +127,11 @@ const maxSchedule=[
  ['2026-12-07','2026-12-13','極巨化單首龍','12/7 週一主打時段 06:00–21:00。',decemberUpdate],
  ['2026-12-14','2026-12-20','極巨化伊布','12/14 週一主打時段 06:00–21:00。',decemberUpdate],
  ['2026-12-21','2026-12-27','極巨化穿山鼠（阿羅拉）','12/21 週一主打時段 06:00–21:00。',decemberUpdate],
- ['2026-12-28','2027-01-03','極巨化鯉魚王','12/28 週一主打時段 06:00–21:00。',decemberUpdate]
+ ['2026-12-28','2027-01-03','極巨化鯉魚王','12/28 週一主打時段 06:00–21:00。',decemberUpdate],
+ ['2027-01-04','2027-01-10','極巨化石丸子','1/4 極巨週一，當週能量點 06:00–21:00。',januaryUpdate],
+ ['2027-01-11','2027-01-17','極巨化呆呆獸','1/11 極巨週一，當週能量點 06:00–21:00。',januaryUpdate],
+ ['2027-01-18','2027-01-24','極巨化好壞星','1/18 極巨週一，當週能量點 06:00–21:00。',januaryUpdate],
+ ['2027-01-25','2027-01-31','極巨化大顎蟻','1/25 極巨週一，當週能量點 06:00–21:00。',januaryUpdate]
 ];
 
 const specialMaxDates=new Set(['2026-11-09','2026-11-16']);
@@ -141,7 +157,11 @@ events.push(...[
  ['2026-12-10','姆克兒','捕捉星星沙子 ×2',decemberUpdate],
  ['2026-12-17','冰寶','進化 XP ×2',decemberUpdate],
  ['2026-12-24','信使鳥','捕捉 XP ×2',decemberUpdate],
- ['2026-12-31','正電拍拍／負電拍拍','捕捉糖果 ×2',decemberUpdate]
+ ['2026-12-31','正電拍拍／負電拍拍','捕捉糖果 ×2',decemberUpdate],
+ ['2027-01-07','腕力','傳送糖果 ×2',januaryUpdate],
+ ['2027-01-14','蘑蘑菇','捕捉星星沙子 ×2',januaryUpdate],
+ ['2027-01-21','角金魚／鐵炮魚／螢光魚','進化 XP ×2',januaryUpdate],
+ ['2027-01-28','臭鼬噗','捕捉 XP ×2',januaryUpdate]
 ].map(([start,name,summary,url=spotlightSource])=>({
  start,end:start,title:'聚焦時刻：'+name,stripName:name,summary,time:start.slice(5).replace('-','/')+' 18:00–19:00',
  kind:'spotlight',color:'spotlight',links:[['聚焦時刻時程',url]]
@@ -159,7 +179,11 @@ events.push(...[
  ['2026-12-09',championsRotation,'本場五星頭目：'+championsRaidLineup+'。','https://leekduck.com/events/raidhour20261209/'],
  ['2026-12-16','鳳王',undefined,decemberUpdate],
  ['2026-12-23','洛奇亞',undefined,decemberUpdate],
- ['2026-12-30',therianRaidBosses,undefined,decemberUpdate]
+ ['2026-12-30',therianRaidBosses,undefined,decemberUpdate],
+ ['2027-01-06','超級拉帝歐斯','本場為超級團體戰，捕獲形態為拉帝歐斯。',januarySchedule],
+ ['2027-01-13','超級拉帝亞斯','本場為超級團體戰，捕獲形態為拉帝亞斯。',januarySchedule],
+ ['2027-01-20',johtoRaidBosses,undefined,januarySchedule],
+ ['2027-01-27','萊希拉姆',undefined,januarySchedule]
 ].map(([start,name,summary,url])=>({
  start,end:start,title:name+'團體戰時刻',stripName:name,summary,
  time:start.slice(5).replace('-','/')+' 18:00–19:00',kind:'raidHour',color:'raid-hour',
@@ -362,7 +386,9 @@ for(const [start,end,time] of [
 ]){
  events.push({title:'自選路線限時調查',start,end,kind:'general',time,
   summary:'可從探索、捕捉或對戰選一條路線，各有不同課題與加碼。須在期限前完成課題及領獎，截止時區以領取調查時所在地為準。',
-  links:[['官方公告','https://pokemongo.com/news/choose-your-path-daydream-destinations-2026']]});
+  ...(start==='2026-12-15'?{sections:{bonuses:['探索：活動期間放入孵化器的蛋，孵化距離減半。','捕捉：以 Nice 或以上的投球捕捉，可獲得額外糖果。','對戰：擊敗 GO 火箭隊手下可獲得額外神秘零件。']}}:{}),
+  links:[['官方公告','https://pokemongo.com/news/choose-your-path-daydream-destinations-2026'],
+   ...(start==='2026-12-15'?[['Leek Duck 路線與課題',leekEvents+'choose-your-path-daydream-destinations-2026-12-15/']]:[])]});
 }
 for(const [label,date,time,summary,url] of [
  ['11 月','2026-12-03','12/3 10:00','11 月 GO Pass 點數累積於 12/1 10:00 結束。','https://pokemongo.com/en/news/go-pass-november-2026'],
@@ -380,7 +406,6 @@ events.push({title:'2027 新年活動',start:'2026-12-29',end:'2027-01-04',kind:
   other:['限時調查三選一：投曲球可遇見凱西與伽勒爾魔牆人偶，轉補給站可遇見長尾怪手與沙奈朵，捕捉時用樹果可遇見象牙豬與球球海獅。1/4 20:00 前須完成並領獎。','田野調查可獲得 2,027 星星沙子，或遇見凱西、長尾怪手和球球海獅。','活動 2 公里蛋包含利歐路、毒電嬰、小卡比獸與其他幼年寶可夢，完整名單見官方公告。','12/30 02:00 起，保證亮晶晶交換上限由 45 提高至 55。自 2021 年或更早就存放在寶可夢盒內的寶可夢，符合條件且未達上限時，交換可保證亮晶晶。']
  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/new-years-2027'],['Leek Duck 場次',leekEvents+'new-years-2027/']]});
 for(const [date,title,kind,time,url] of [
- ['2027-01-02','1 月經典社群日','communityDay','1/2 14:00–17:00',leekEvents+'january-communitydayclassic2027/'],
  ['2027-01-09','極致超級團體戰日','general','1/9 14:00–17:00',leekEvents+'super-mega-raid-day-january-2027/'],
  ['2027-01-16','1 月社群日','communityDay','1/16 14:00–17:00',leekEvents],
  ['2027-01-23','極巨對戰日','general','1/23 14:00–17:00',leekEvents],
@@ -389,6 +414,18 @@ for(const [date,title,kind,time,url] of [
  events.push({title,start:date,end:date,kind,time:time+'（Leek Duck，官方時間待確認）',
   summary:'官方已公布日期，主打寶可夢與加碼待公布。',
   links:[['官方日期公告',decemberSources.dates],['Leek Duck',url]]});
+}
+events.push({title:'1 月木守宮經典社群日',mobileShortName:'木守宮',start:'2027-01-02',end:'2027-01-02',kind:'communityDay',time:'1/2 14:00–17:00',
+ sections:{
+  bonuses:['活動期間捕捉 XP ×3，普通薰香持續 3 小時。14:00–21:00，普通誘餌模組持續 1 小時，並更容易吸引木守宮。'],
+  wild:['木守宮大量出現，有機會遇見異色或帶特別背卡的木守宮。'],
+  other:['1/2 14:00–21:00 將森林蜥蜴進化，可獲得學會「瘋狂植物」的蜥蜴王。']
+ },links:[['官方繁中公告','https://www.pokemongo.com/zh-Hant/news/communitydayclassic-treecko-jan-2027'],['Leek Duck 場次',leekEvents+'january-communitydayclassic2027/']]});
+for(const [title,start,end,time,slug] of [
+ ['冬季馬拉松：暖身（暫譯）','2027-01-05','2027-01-11','1/5 10:00–1/11 20:00（暫定）','winter-marathon-warming-up-2027/'],
+ ['釣魚去（暫譯）','2027-01-19','2027-01-25','1/19 10:00–1/25 20:00（暫定）','gone-fishing-2027/']
+]){
+ events.push({title,start,end,kind:'general',time,summary:'主打寶可夢與活動加碼待公布。',links:[['官方 1 月更新',januaryUpdate],['Leek Duck 場次',leekEvents+slug]]});
 }
 events.push({title:'小隕星流星雨：雙子座',start:'2026-12-11',end:'2026-12-16',kind:'general',time:'12/11 17:00–12/16 23:59',links:[['官方公告',decemberSources.meteor],['Leek Duck 場次',leekEvents+'minior-showers-geminids-2026/']],sections:{
  debut:['台灣等北半球地區首度登場的是小隕星（紅色核心），南半球則是小隕星（藍色核心）。'],
@@ -672,6 +709,10 @@ const tables={
  '極巨化伊布':[maxCP('伊布','565–612',133)],
  '極巨化穿山鼠（阿羅拉）':[maxCP('穿山鼠（阿羅拉）','688–739','27-Alola')],
  '極巨化鯉魚王':[maxCP('鯉魚王','132–157',129)],
+ '極巨化石丸子':[maxCP('石丸子','639–688',524)],
+ '極巨化呆呆獸':[maxCP('呆呆獸','650–700',79)],
+ '極巨化好壞星':[maxCP('好壞星','511–555',747)],
+ '極巨化大顎蟻':[maxCP('大顎蟻','676–728',328)],
  [therianRaidBosses]:[
   addCP('龍捲雲（靈獸形態）','1756–1837','2196–2296','強風',hub+'641-Therian/iv-chart'),
   addCP('雷電雲（靈獸形態）','2002–2091','2503–2614','下雨／強風',hub+'642-Therian/iv-chart'),
@@ -710,7 +751,18 @@ tables[championsTitle]=[
  addCP('轟擂金剛猩','1817–1899','2272–2374','晴天',hub+'812/iv-chart'),
  ...tables[championsRotation]
 ];
-for(const name of ['雷吉鐸拉戈',championsRotation,'鳳王','洛奇亞',therianRaidBosses]){
+tables['超級拉帝歐斯']=[tables[championsRotation][1]];
+tables['超級拉帝亞斯']=[tables[championsRotation][0]];
+tables[johtoRaidBosses]=[
+ addCP('雷公','1889–1972','2361–2466','下雨',hub+'243/iv-chart'),
+ addCP('炎帝','1900–1984','2375–2480','晴天',hub+'244/iv-chart'),
+ addCP('水君','1627–1704','2033–2130','下雨',hub+'245/iv-chart')
+];
+tables['超級大嘴娃']=[addCP('大嘴娃','877–934','1096–1167','下雪／陰天',hub+'303/iv-chart')];
+tables['超級大鋼蛇']=[addCP('大鋼蛇','1308–1379','1635–1724','下雪／晴天',hub+'208/iv-chart')];
+tables['萊希拉姆']=[addCP('萊希拉姆','2217–2307','2771–2884','晴天／強風',hub+'643/iv-chart')];
+tables['暗影帕路奇亞']=[{...addCP('暗影帕路奇亞','2118–2280','2648–2850','下雨／強風',hub+'484-Shadow/iv-chart'),purifyCP:{lv20:2244,lv25:2805}}];
+for(const name of ['雷吉鐸拉戈',championsRotation,'鳳王','洛奇亞',therianRaidBosses,'超級拉帝歐斯','超級拉帝亞斯',johtoRaidBosses,'萊希拉姆']){
  tables[name+'團體戰時刻']=tables[name];
 }
 function catchCP(item){
