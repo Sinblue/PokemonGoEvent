@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-15T20:02:48+08:00';
+const dataUpdatedAt = '2026-12-16T22:23:17+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -19,6 +19,7 @@ const tropicalAnnouncement='https://pokemongo.com/zh-Hant/news/tropical-paradise
 const inteleonAnnouncement='https://pokemongo.com/zh-Hant/news/gigantamax-inteleon-max-battle-day-2026';
 const championsAnnouncement='https://pokemongo.com/zh-Hant/news/pokemon-champions-celebration-event-2026';
 const winterHolidayAnnouncement='https://pokemongo.com/zh-Hant/news/winter-holiday-2026';
+const winterMarathonAnnouncement='https://pokemongo.com/zh-Hant/news/winter-marathon-warming-up-2027';
 const cloneRaidDayAnnouncement='https://pokemongo.com/zh-Hant/news/clone-special-raid-day-2026';
 const championsTitle='《Pokémon Champions》聯名活動';
 const championsRotation='聯名傳說輪替';
@@ -395,7 +396,8 @@ for(const [label,date,time,summary,url] of [
  ['熱帶樂園','2026-12-09','12/9 20:00','熱帶樂園活動與 GO 點數累積於 12/7 20:00 結束。',tropicalAnnouncement],
  ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
  ['冬日假期','2026-12-30','12/30 20:00','冬日假期活動與 GO 點數累積於 12/28 20:00 結束。',winterHolidayAnnouncement],
- ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']
+ ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026'],
+ ['冬季遠足','2027-01-13','1/13 20:00','冬季遠足 GO Pass 點數累積於 1/11 20:00 結束。',winterMarathonAnnouncement]
 ]){
  events.push({title:label+' GO Pass 領獎截止',mobileShortName:label.endsWith(' 月')?'Pass 領獎':label+'領獎',start:date,end:date,kind:'general',time,summary,links:[['官方公告',url]]});
 }
@@ -407,7 +409,6 @@ events.push({title:'2027 新年活動',start:'2026-12-29',end:'2027-01-04',kind:
  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/new-years-2027'],['Leek Duck 場次',leekEvents+'new-years-2027/']]});
 for(const [date,title,kind,time,url] of [
  ['2027-01-09','極致超級團體戰日','general','1/9 14:00–17:00',leekEvents+'super-mega-raid-day-january-2027/'],
- ['2027-01-16','1 月社群日','communityDay','1/16 14:00–17:00',leekEvents],
  ['2027-01-23','極巨對戰日','general','1/23 14:00–17:00',leekEvents],
  ['2027-01-30','極致超級團體戰日','general','1/30 14:00–17:00',leekEvents]
 ]){
@@ -421,12 +422,29 @@ events.push({title:'1 月木守宮經典社群日',mobileShortName:'木守宮',s
   wild:['木守宮大量出現，有機會遇見異色或帶特別背卡的木守宮。'],
   other:['1/2 14:00–21:00 將森林蜥蜴進化，可獲得學會「瘋狂植物」的蜥蜴王。']
  },links:[['官方繁中公告','https://www.pokemongo.com/zh-Hant/news/communitydayclassic-treecko-jan-2027'],['Leek Duck 場次',leekEvents+'january-communitydayclassic2027/']]});
-for(const [title,start,end,time,slug] of [
- ['冬季馬拉松：暖身（暫譯）','2027-01-05','2027-01-11','1/5 10:00–1/11 20:00（暫定）','winter-marathon-warming-up-2027/'],
- ['釣魚去（暫譯）','2027-01-19','2027-01-25','1/19 10:00–1/25 20:00（暫定）','gone-fishing-2027/']
-]){
- events.push({title,start,end,kind:'general',time,summary:'主打寶可夢與活動加碼待公布。',links:[['官方 1 月更新',januaryUpdate],['Leek Duck 場次',leekEvents+slug]]});
-}
+events.push(
+ {title:'1 月炭小侍社群日',mobileShortName:'炭小侍',start:'2027-01-16',end:'2027-01-16',kind:'communityDay',time:'1/16 14:00–17:00',
+  sections:{
+   bonuses:['14:00–17:00 捕捉星星沙子 ×3、糖果 ×2。等級 31 以上捕捉獲得糖果 XL 的機率 ×2，普通薰香持續 3 小時。','14:00–21:00 普通誘餌模組持續 1 小時並更容易吸引炭小侍，特殊交換一天最多 2 次，交換所需星星沙子減半。'],
+   wild:['炭小侍大量出現，有機會遇見異色或帶特別背卡的炭小侍。'],
+   other:['14:00–21:00，以炭小侍為夥伴擊敗 3 隻超能力屬性寶可夢，可進化成學會「鎧農炮」的紅蓮鎧騎。擊敗 3 隻幽靈屬性寶可夢，可進化成學會「悔念劍」的蒼炎刃鬼。21:00 恢復原本的進化條件。']
+  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/communityday-january-2027-charcadet']]},
+ {title:'冬季遠足：暖身',mobileShortName:'冬季遠足',start:'2027-01-05',end:'2027-01-11',kind:'general',time:'1/5 10:00–1/11 20:00',
+  sections:{
+   shiny:['異色拳拳蛸首次登場，異色腕力及滑滑小子出現機率提高。'],
+   bonuses:['活動 GO Pass 10 級解鎖轉補給站 XP ×2，豪華版 ×3。20 級解鎖孵化距離減半，豪華版降至 1/4，適用活動期間放入孵化器的蛋。'],
+   wild:['可遇見猴怪、腕力、幕下力士及滑滑小子等。'],
+   other:['活動 5 公里蛋可孵出伽勒爾大蔥鴨、無畏小子、利歐路及拳拳蛸，皆有機會為異色。','1/8 10:00 至 1/11 20:00，部分田野調查提供恰雷姆或長耳兔超級能量，也有拳拳蛸遭遇。','免費限時調查可獲 12,600 XP、12,600 星星沙子、20 顆神奇糖果、10 顆神奇糖果 XL，並遇見戴馬拉松遮陽帽的皮卡丘。1/11 20:00 前須完成並領獎。','1/9 10:00 至 1/11 20:00，活動 GO 點數無每日上限。已解鎖獎勵可領至 1/13 20:00。']
+  },links:[['官方繁中公告',winterMarathonAnnouncement],['Leek Duck 場次',leekEvents+'winter-marathon-warming-up-2027/']]},
+ {title:'釣魚去（暫譯）',start:'2027-01-19',end:'2027-01-25',kind:'general',time:'1/19 10:00–1/25 20:00（暫定）',
+  summary:'主打寶可夢與活動加碼待公布。',links:[['官方 1 月更新',januaryUpdate],['Leek Duck 場次',leekEvents+'gone-fishing-2027/']]},
+ {title:'每日 XP 限時調查',mobileShortName:'每日 XP',start:'2026-12-15',end:'2027-01-03',kind:'general',time:'12/15 10:00–1/3 10:00',
+  summary:'活動分頁每天更新課題，捕捉 5、10、15 隻寶可夢分別可領 3,000、6,000、9,000 XP，完成整組再領 9,000 XP。每天最多 27,000 XP，須在隔天 10:00 前完成並領取。',
+  links:[['Leek Duck 調查詳情',leekEvents+'earn-xp-every-day/']]},
+ {title:'冬日禮物限時調查',mobileShortName:'冬日禮物',start:'2026-12-25',end:'2026-12-28',kind:'general',time:'12/25 登入領取，12/28 20:00 前完成並領獎',
+  summary:'12/25 當天登入遊戲取得調查。獎勵包含佳節造型信使鳥、冬日服裝樹才怪、小炭仔、幸運蛋及特級對戰入場券。',
+  links:[['Leek Duck 調查詳情',leekEvents+'holiday-gift-timed-research/']]}
+);
 events.push({title:'小隕星流星雨：雙子座',start:'2026-12-11',end:'2026-12-16',kind:'general',time:'12/11 17:00–12/16 23:59',links:[['官方公告',decemberSources.meteor],['Leek Duck 場次',leekEvents+'minior-showers-geminids-2026/']],sections:{
  debut:['台灣等北半球地區首度登場的是小隕星（紅色核心），南半球則是小隕星（藍色核心）。'],
  bonuses:['捕捉小隕星可獲得更多星星沙子，Leek Duck 列為每隻 1,000。'],
