@@ -22,6 +22,8 @@ if (location.protocol !== 'file:' && (matchMedia('(max-width: 760px)').matches |
 <footer class="calendar-updated" hidden>資料最後更新 <time id="data-updated"></time>（台灣時間）</footer>
 </main>
 <dialog id="detail"><form method="dialog"><button>關閉</button></form><div id="body"></div></dialog>
+<script src="./rank-data.js"></script>
+<script src="./rankings.js"></script>
 <script src="./calendar.js"></script>
 <script>
 if ('serviceWorker' in navigator && window.isSecureContext) {

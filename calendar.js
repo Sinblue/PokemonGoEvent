@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-16T22:23:17+08:00';
+const dataUpdatedAt = '2026-12-19T02:07:00+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -28,7 +28,7 @@ const sources=[['Pokémon GO Hub','https://pokemongohub.net/post/guide/current-g
 const raid=(start,end,title,bosses,color,time)=>({start,end,title,short:title,bosses,color,time,raid:true,links:sources});
 const lowShadow={
  title:'低星暗影團體戰',
- summary:'12/2 查核的現行一星與三星暗影團體戰頭目。下次換檔日期待確認。',
+ kind:'lowShadow',summary:'12/18 核對的一星與三星暗影頭目。GO Hub 列本期為 12/2 至 1/5，實際換檔以遊戲為準。',
  bosses:{s3:'暗影大岩蛇、暗影拉普拉斯、暗影驚角鹿',s1:'暗影迷你龍、暗影刺球仙人掌、暗影好啦魷'},
  links:[['Leek Duck 當期陣容','https://leekduck.com/raid-bosses/'],['GO Hub 當期陣容','https://pokemongohub.net/post/guide/current-go-raids/']]
 };
@@ -72,6 +72,22 @@ const shadowDialga={
 };
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
+ ...[
+  ['2026-12-01','2026-12-01','12/1 06:00–10:00','皮可西、老翁龍、詭角鹿','海星星、食夢夢、哥德寶寶、樹枕尾熊',
+   'https://www.reddit.com/r/TheSilphRoad/comments/1y9kkg6/raid_bosses_have_changed_following_the_end_of_the/'],
+  ['2026-12-08','2026-12-08','12/8 06:00–10:00','椰蛋樹（阿羅拉）、鑽角犀獸、河馬獸','地鼠（阿羅拉）、大舌貝、蔓藤怪、小貓怪',
+   'https://www.reddit.com/r/TheSilphRoad/comments/1yf9txy/raid_boss_rotation_following_the_end_of_the/'],
+  ['2026-12-15','2026-12-15','12/15 06:00–約 21:30','果然翁、風鈴鈴、勇士雄鷹（洗翠）','勾魂眼、瑪沙那、搬運小匠、哭哭面具',
+   'https://getgodex.com/raids'],
+  ['2026-12-16','2026-12-22','12/16 06:00–12/22 10:00','隆隆岩（阿羅拉）、三合一磁怪、嘎啦嘎啦（阿羅拉）','卡蒂狗（洗翠）、銅鏡怪、傘電蜥、咚咚鼠',
+   'https://leekduck.com/raid-bosses/','12/19 有複製特別團體戰，一般低星頭目當天是否同步出現，以遊戲內道館為準。']
+ ].map(([start,end,time,three,one,url,summary])=>({
+  ...raid(start,end,'三星／一星團體戰',{three,one},'low',time),summary,
+  links:[['輪替紀錄',url],...(summary?[
+   ['12/16 陣容備查','https://www.reddit.com/r/TheSilphRoad/comments/1yly1p3/raid_boss_rotation_5star_hooh_4star_mega_skarmory/'],
+   ['複製特別團體戰公告',cloneRaidDayAnnouncement]
+  ]:[])]
+ })),
  ...[
   ['2027-01-06','2027-01-12',null,'超級拉帝歐斯','1/6 06:00–1/12 22:00'],
   ['2027-01-13','2027-01-19',null,'超級拉帝亞斯','1/13 06:00–1/19 22:00'],
@@ -165,7 +181,7 @@ events.push(...[
  ['2027-01-28','臭鼬噗','捕捉 XP ×2',januaryUpdate]
 ].map(([start,name,summary,url=spotlightSource])=>({
  start,end:start,title:'聚焦時刻：'+name,stripName:name,summary,time:start.slice(5).replace('-','/')+' 18:00–19:00',
- kind:'spotlight',color:'spotlight',links:[['聚焦時刻時程',url]]
+ kind:'spotlight',color:'spotlight',featured:name.split('／'),links:[['聚焦時刻時程',url]]
 })));
 
 
@@ -188,6 +204,7 @@ events.push(...[
 ].map(([start,name,summary,url])=>({
  start,end:start,title:name+'團體戰時刻',stripName:name,summary,
  time:start.slice(5).replace('-','/')+' 18:00–19:00',kind:'raidHour',color:'raid-hour',
+ featured:name===therianRaidBosses?['龍捲雲','雷電雲','土地雲'].map(n=>n+'（靈獸形態）'):name.split('／'),
  links:[['團體戰時刻時程',raidHourSource],...(url?[['場次詳情',url]]:[])]
 })));
 
@@ -783,14 +800,53 @@ tables['暗影帕路奇亞']=[{...addCP('暗影帕路奇亞','2118–2280','2648
 for(const name of ['雷吉鐸拉戈',championsRotation,'鳳王','洛奇亞',therianRaidBosses,'超級拉帝歐斯','超級拉帝亞斯',johtoRaidBosses,'萊希拉姆']){
  tables[name+'團體戰時刻']=tables[name];
 }
+const lowTierByStart={
+ '2026-11-16':lowTier,
+ '2026-12-01':[
+  ['皮可西','1322–1392','1653–1741','陰天'],
+  ['老翁龍','1588–1665','1985–2081','局部多雲／強風'],
+  ['詭角鹿','1486–1561','1858–1952','局部多雲／強風'],
+  ['海星星','613–661','766–826','下雨'],
+  ['食夢夢','605–654','757–818','強風'],
+  ['哥德寶寶','500–543','625–679','強風'],
+  ['樹枕尾熊','1403–1475','1754–1844','局部多雲']
+ ].map((row,i)=>addCP(...row,hub+[36,780,899,120,517,574,775][i]+'/iv-chart')),
+ '2026-12-08':[
+  ['椰蛋樹（阿羅拉）','1643–1722','2055–2153','晴天／強風'],
+  ['鑽角犀獸','1736–1816','2170–2270','晴天／局部多雲'],
+  ['河馬獸','1684–1763','2105–2204','晴天'],
+  ['地鼠（阿羅拉）','352–389','440–486','晴天／下雪'],
+  ['大舌貝','571–617','713–771','下雨'],
+  ['蔓藤怪','1212–1278','1515–1598','晴天'],
+  ['小貓怪','458–500','572–625','下雨']
+ ].map((row,i)=>addCP(...row,hub+['103-Alola',112,450,'50-Alola',90,114,403][i]+'/iv-chart')),
+ '2026-12-15':[
+  ['果然翁','532–586','665–733','強風'],
+  ['風鈴鈴','1224–1291','1530–1614','強風'],
+  ['勇士雄鷹（洗翠）','1531–1608','1914–2010','強風'],
+  ['勾魂眼','789–843','986–1054','霧'],
+  ['瑪沙那','359–396','449–495','陰天／強風'],
+  ['搬運小匠','699–751','874–939','陰天'],
+  ['哭哭面具','516–561','646–701','霧']
+ ].map((row,i)=>addCP(...row,hub+[202,358,'628-Hisuian',302,307,532,562][i]+'/iv-chart')),
+ '2026-12-16':[
+  ['隆隆岩（阿羅拉）','1608–1685','2010–2106','局部多雲／下雨'],
+  ['三合一磁怪','1348–1420','1686–1775','下雨／下雪'],
+  ['嘎啦嘎啦（阿羅拉）','988–1048','1235–1311','晴天／霧'],
+  ['卡蒂狗（洗翠）','703–755','879–944','晴天／局部多雲'],
+  ['銅鏡怪','305–344','381–430','下雪／強風'],
+  ['傘電蜥','489–533','612–666','下雨／局部多雲'],
+  ['咚咚鼠','991–1051','1239–1315','下雨／陰天']
+ ].map(row=>addCP(...row,currentRaids))
+};
 function catchCP(item){
- const rows=tables[item.title];
+ const rows=item.tier==='low'?lowTierByStart[item.start]:tables[item.title];
  if(!rows)return '';
  const weather=rows.some(row=>row.lv25);
  const body=rows.map(({name,lv20,lv25,weather:boost,source,purifyCP})=>'<tr><th scope="row"><a href="'+source+'" target="_blank" rel="noopener">'+name+'</a></th><td>'+lv20+'</td>'+
   (weather?'<td>'+(lv25||'—')+'</td><td>'+(boost||'—')+'</td>':'')+'</tr>'+
   (purifyCP?'<tr><th scope="row">13/13/13</th><td>'+purifyCP.lv20+'</td><td>'+purifyCP.lv25+'</td><td>'+(boost||'—')+'</td></tr>':'')).join('');
- return '<h3>捕獲 CP</h3><p class="muted">最低–最高，最大值為 15/15/15。'+(!weather?'極巨對戰固定 Lv.20。':'')+'</p>'+
+ return '<h3>捕獲 CP</h3>'+(!weather?'<p class="muted">極巨對戰固定 Lv.20。</p>':'')+
   '<div class="cp-scroll"><table><thead><tr><th scope="col">捕獲寶可夢</th><th scope="col">Lv.20</th>'+
   (weather?'<th scope="col">Lv.25</th><th scope="col">加成天氣</th>':'')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }
@@ -840,7 +896,9 @@ function showDetail(item){
  (item.community?'<h3>玩家整理</h3><p>'+item.community+'</p>':'')+
  eventSections(item)+catchCP(item)+
  '<h3>來源</h3><ul>'+item.links.map(([name,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener">'+name+'</a></li>').join('')+'</ul>';
+ window.eventRankings?.attach(item);
  $('detail').showModal();
+ $('detail').scrollTop=0;
 };
 $('detail').setAttribute('aria-labelledby','event-title');
 const dataUpdated = $('data-updated');

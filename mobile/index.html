@@ -19,8 +19,15 @@
 <footer class="calendar-updated" hidden>資料最後更新 <time id="data-updated"></time>（台灣時間）</footer>
 </main>
 <dialog id="detail"><form method="dialog"><button>關閉</button></form><div id="body"></div></dialog>
+<script src="../rank-data.js"></script>
+<script src="../rankings.js"></script>
 <script src="../calendar.js"></script>
 <script>
+if(location.protocol==='file:' && window.parent!==window){
+  const title={'#preview-raid':'複製特別團體戰日','#preview-eevee':'極巨化伊布'}[location.hash];
+  const sample=events.find(e=>e.title===title && e.start.startsWith('2026-12'));
+  if(sample){anchor=parse(sample.start);render();showDetail(sample);}
+}
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('../sw.js').catch(error => {
     console.warn('無法啟用行事曆的離線瀏覽', error);
