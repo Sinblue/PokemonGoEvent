@@ -16,7 +16,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #327058;outline-offset:2p
 .day{min-height:106px;padding:9px}
 .day strong{display:inline-grid;place-items:center;min-width:26px;height:26px}
 .outside{background:#f2f5f1;color:#586a60}
-.current strong{color:white;background:#244639;border-radius:50%;text-decoration:none}
 .event{min-height:32px;border-radius:6px;background:#e6f1d9;border-color:#54812e;color:#223a19;padding:5px 7px}
 .event.raid{background:#eee9fa;border-color:#7960ac;color:#372656}
 .event:hover{filter:brightness(.95)}
@@ -47,6 +46,27 @@ dialog{padding:24px;box-shadow:0 18px 60px #0e2a2055}
 .week-row{min-height:128px;grid-template-rows:34px;grid-auto-rows:25px;row-gap:4px;align-content:start;padding-bottom:10px}
 .date-num{text-align:center;padding:5px 0;font-size:14px}
 .date-num strong{display:inline-grid;place-items:center;min-width:24px;height:24px}
+.week-row .date-num[aria-current="date"],
+.week-row .phone-date[aria-current="date"] {
+ display:grid;
+ place-items:center;
+ justify-self:stretch;
+ align-self:stretch;
+ min-height:0;
+ min-width:0;
+ padding:0;
+ border-radius:0;
+ background:#174f3d;
+ color:#fff;
+ opacity:1;
+}
+.today-column {
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:rgb(255 246 203 / 70%);
+}
 .span.event{min-height:0;margin:0 6px;border:0;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:650}
 .span.event.left{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .span.event.right{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}

@@ -544,11 +544,12 @@ function weekRow(start,month){
  const keys=dates.map(dateKey);
  const heads=dates.map((date,i)=>{
   const col=' style="grid-column:'+(i+1)+'"';
+  const current=keys[i]===taipeiToday?' aria-current="date"':'';
   if(mobileView) {
    const outside=date.getUTCMonth()!==month?' outside':'';
-   return '<button class="phone-date'+outside+'" data-day="'+keys[i]+'" aria-label="'+keys[i]+'" aria-pressed="'+(keys[i]===dateKey(anchor))+'"'+col+'>'+date.getUTCDate()+'</button>';
+   return '<button class="phone-date'+outside+'" data-day="'+keys[i]+'" aria-label="'+keys[i]+'" aria-pressed="'+(keys[i]===dateKey(anchor))+'"'+current+col+'>'+date.getUTCDate()+'</button>';
   }
-  return '<div class="day-bg '+(date.getUTCMonth()!==month?'outside':'')+'"'+col+'></div><div class="date-num '+(keys[i]===taipeiToday?'current':'')+'"'+col+'><strong>'+date.getUTCDate()+'</strong></div>';
+  return '<div class="day-bg '+(date.getUTCMonth()!==month?'outside':'')+'"'+col+'></div><div class="date-num"'+current+col+'><strong>'+date.getUTCDate()+'</strong></div>';
  }).join('');
  const lanes=[];
  let previousGroup;
@@ -568,7 +569,11 @@ function weekRow(start,month){
   lanes[lane]|=mask;
   return button(item,index,' span'+(item.start<keys[0]?' left':'')+(item.end>keys[6]?' right':''),'grid-column:'+(from+1)+' / '+(to+2)+';grid-row:'+(lane+2));
  }).join('');
- return '<div class="week-row">'+heads+bars+'</div>';
+ const todayIndex=keys.indexOf(taipeiToday);
+ const highlight=todayIndex>=0
+  ? '<div class="today-column" aria-hidden="true" style="grid-column:'+(todayIndex+1)+' / '+(todayIndex+2)+'"></div>'
+  : '';
+ return '<div class="week-row">'+heads+bars+highlight+'</div>';
 }
 const syncWeekdays=()=>{$('weekday-header').scrollLeft=$('calendar').scrollLeft;};
 $('calendar').onscroll=syncWeekdays;
