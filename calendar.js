@@ -561,11 +561,12 @@ function weekRow(start,month){
  const heads=dates.map((date,i)=>{
   const col=' style="grid-column:'+(i+1)+'"';
   const current=keys[i]===taipeiToday?' aria-current="date"':'';
+  const action=' type="button" data-day="'+keys[i]+'" aria-label="'+keys[i]+' 捕捉摘要"';
   if(mobileView) {
    const outside=date.getUTCMonth()!==month?' outside':'';
-   return '<button class="phone-date'+outside+'" data-day="'+keys[i]+'" aria-label="'+keys[i]+'" aria-pressed="'+(keys[i]===dateKey(anchor))+'"'+current+col+'>'+date.getUTCDate()+'</button>';
+   return '<button class="phone-date'+outside+'"'+action+current+col+'>'+date.getUTCDate()+'</button>';
   }
-  return '<div class="day-bg '+(date.getUTCMonth()!==month?'outside':'')+'"'+col+'></div><div class="date-num"'+current+col+'><strong>'+date.getUTCDate()+'</strong></div>';
+  return '<div class="day-bg '+(date.getUTCMonth()!==month?'outside':'')+'"'+col+'></div><div class="date-num"'+current+col+'><button class="summary-date"'+action+'>'+date.getUTCDate()+'</button></div>';
  }).join('');
  const lanes=[];
  let previousGroup;
@@ -620,16 +621,11 @@ function renderMobileMonth() {
  const year = anchor.getUTCFullYear(), month = anchor.getUTCMonth();
  const first = new Date(Date.UTC(year, month, 1));
  const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
- const selected = dateKey(anchor);
  $('period').textContent = year+' 年 '+(month+1)+' 月';
  const offset = (first.getUTCDay()+6)%7;
- const filtered = orderedEvents.filter(({item}) => visible(item));
- const dayItems = key => filtered.filter(({item}) => item.start <= key && item.end >= key);
  const firstWeek=add(first,-offset);
  const weeks=Array.from({length:Math.ceil((offset+count)/7)},(_,i)=>weekRow(add(firstWeek,7*i),month));
- const items = dayItems(selected);
- $('calendar').innerHTML = '<div class="phone-month">'+weeks.join('')+'</div><h3>'+label(anchor)+' 活動</h3>'+
-  (items.length ? '<ul class="agenda">'+items.map(({item,index})=>'<li>'+button(item,index,'','',true)+'</li>').join('')+'</ul>' : '<p>這天沒有符合的活動。</p>');
+ $('calendar').innerHTML = '<div class="phone-month">'+weeks.join('')+'</div>';
  fitMobileMonthNames();
 }
 function fitMobileMonthNames() {
@@ -663,7 +659,7 @@ $('today').onclick=()=>{anchor=parse(taipeiToday);render();};
 for(const view of ['month','week']) $(view).onclick=()=>{mode=view;render();};
 $('calendar').onclick=event=>{
  const day=event.target.closest('[data-day]');
- if(day){anchor=parse(day.dataset.day);render();$('calendar').querySelector('h3')?.scrollIntoView({block:'start'});return;}
+ if(day){window.dailySummary?.open(day);return;}
  const button=event.target.closest('[data-event]');
  if(!button)return;
  showDetail(events[Number(button.dataset.event)]);

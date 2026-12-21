@@ -105,6 +105,7 @@ window.eventRankings=(()=>{
    const pos=dialog.scrollTop;
    const panel=document.createElement('section');
    panel.id='rankPanel';
+   panel.className='ranking-panel';
    const results=rows.length?
      '<table aria-label="對戰排名"><thead><tr><th>寶可夢</th>'+columns.map(i=>'<th>'+heads[i]+'</th>').join('')+'</tr></thead><tbody>'+
      rows.map(r=>'<tr><th scope="row">'+r.name+(r.megaFrom?'<small>由'+r.megaFrom+'超級進化</small>':r.from?'<small>由'+r.from+'進化</small>':'')+'</th>'+
@@ -114,7 +115,7 @@ window.eventRankings=(()=>{
      results+'<p>排名外表示超過門檻（PvP 前 200、PvE 屬性前 20'+(columns.includes(4)?'、極巨屬性前 10':'')+'）。未列榜表示查無對應資料。</p>'+
      '<p>'+rankDate+' · <a href="https://pvpoke.com/rankings/" target="_blank" rel="noopener">PvPoke</a> · <a href="https://db.pokemongohub.net/" target="_blank" rel="noopener">GO Hub</a></p>';
    if(columns.includes(4)){
-     panel.className='maxRanks';
+     panel.classList.add('maxRanks');
      panel.querySelector('p:last-child').insertAdjacentHTML('beforeend',' · <a href="https://db.pokemongohub.net/best/dynamax-attackers-per-type" target="_blank" rel="noopener">極巨對戰屬性榜</a>');
    }
    panel.querySelector('p').textContent=title;
@@ -149,18 +150,8 @@ window.eventRankings=(()=>{
      const found=collect(name);
      const group=document.createElement('span');
      group.className='rankIcons';
-     columns.forEach(i=>{
-       if(found.some(({values:v})=>ranked(v[i],i)))group.append(mark(badges[i]));
-     });
-     if(!group.childElementCount)return;
-     if(item.featured||shadowRoster||item.tier==='low'){
-       const shortcut=document.createElement('button');
-       shortcut.className='rankShortcut';
-       shortcut.setAttribute('aria-label','查看'+name+'的對戰排名');
-       shortcut.append(group);
-       shortcut.onclick=()=>show(shortcut,item.title,found,columns);
-       link.after(shortcut);
-     }else link.after(group);
+     group.append(...rankingTriggers(name,columns,found));
+     if(group.childElementCount)link.after(group);
    }
    const links=body.querySelectorAll('.cp-scroll th a');
    for(const link of links)decorate(link,link.textContent);
@@ -186,5 +177,66 @@ window.eventRankings=(()=>{
    dateLine.after(trigger);
    trigger.onclick=()=>show(trigger,item.title,[...rows.values()],columns);
  }
- return {attach};
+ let captureRankDialog;
+ function showCaptureRanking(name,columns,matches){
+   if(!captureRankDialog){
+     captureRankDialog=document.createElement('dialog');
+     captureRankDialog.className='capture-rank-dialog ranking-panel';
+     captureRankDialog.setAttribute('aria-labelledby','capture-rank-title');
+     captureRankDialog.innerHTML='<form method="dialog"><button autofocus>關閉</button></form>'+
+       '<h2 id="capture-rank-title"></h2><div class="capture-rank-scroll"><table>'+
+       '<thead><tr></tr></thead><tbody></tbody></table></div>';
+     document.body.append(captureRankDialog);
+   }
+   captureRankDialog.querySelector('h2').textContent=name+'的對戰排名';
+   captureRankDialog.classList.toggle('maxRanks',columns.includes(4));
+   const headings=captureRankDialog.querySelector('thead tr');
+   headings.replaceChildren();
+   for(const label of ['寶可夢',...columns.map(i=>heads[i])]){
+     const heading=document.createElement('th');
+     heading.scope='col';
+     heading.textContent=label;
+     headings.append(heading);
+   }
+   const tableBody=captureRankDialog.querySelector('tbody');
+   tableBody.replaceChildren();
+   for(const match of matches){
+     const row=tableBody.insertRow();
+     const species=document.createElement('th');
+     species.scope='row';
+     species.textContent=match.name;
+     row.append(species);
+     for(const column of columns){
+       const result=row.insertCell();
+       result.dataset.label=heads[column];
+       result.innerHTML=cell(match.values[column],column);
+     }
+   }
+   captureRankDialog.showModal();
+ }
+ function rankingTriggers(name,columns,rows){
+   return columns.flatMap(i=>{
+     const matches=rows.filter(row=>ranked(row.values[i],i));
+     if(!matches.length)return [];
+     const icon=mark(badges[i]);
+     const trigger=document.createElement('button');
+     trigger.type='button';
+     trigger.className='capture-rank-trigger';
+     trigger.title=name+' · '+badges[i][0];
+     trigger.setAttribute('aria-label',trigger.title);
+     trigger.setAttribute('aria-haspopup','dialog');
+     icon.removeAttribute('title');
+     icon.setAttribute('aria-hidden','true');
+     trigger.append(icon);
+     trigger.onclick=()=>showCaptureRanking(name,columns,rows);
+     return [trigger];
+   });
+ }
+ function captureIcons(name,items){
+   if(typeof rankData==='undefined')return [];
+   const columns=[0,1,2,3];
+   if(items.some(item=>item.kind==='max'||/^(超極巨化|極巨化|極巨對戰日)/.test(item.title)))columns.push(4);
+   return rankingTriggers(name,columns,targets(name,columns));
+ }
+ return {attach,captureIcons};
 })();

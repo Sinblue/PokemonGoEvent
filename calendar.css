@@ -46,6 +46,73 @@ dialog{padding:24px;box-shadow:0 18px 60px #0e2a2055}
 .week-row{min-height:128px;grid-template-rows:34px;grid-auto-rows:25px;row-gap:4px;align-content:start;padding-bottom:10px}
 .date-num{text-align:center;padding:5px 0;font-size:14px}
 .date-num strong{display:inline-grid;place-items:center;min-width:24px;height:24px}
+.date-num .summary-date {
+ width:100%;
+ min-height:24px;
+ padding:0;
+ border:0;
+ background:transparent;
+ font-weight:700;
+}
+.summary-date:focus-visible,.phone-date:focus-visible { outline:2px solid #147f61; outline-offset:-2px; }
+.daily-summary { max-width:690px; margin:auto; }
+.daily-summary[hidden],main[hidden] { display:none; }
+.daily-summary h2 { margin:14px 0 2px; }
+.daily-summary h3 { margin:0 0 9px; }
+.daily-summary details,.daily-summary section {
+ margin-top:12px;
+ padding:12px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:white;
+}
+.daily-summary summary { cursor:pointer; font-weight:700; }
+.daily-summary .agenda { margin-top:8px; }
+.daily-summary .agenda li { padding:3px 0; border:0; }
+.daily-summary .agenda button { margin:0; }
+.daily-summary .agenda button:focus { outline:2px solid #19664c; }
+.daily-summary dl { margin:0; }
+.daily-summary dl > div {
+ display:grid;
+ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+ gap:8px;
+ padding:8px 0;
+ border-top:1px solid #e3ece6;
+}
+.daily-summary dt { font-weight:650; }
+.daily-summary dd { margin:0; font-size:14px; }
+.daily-summary .summary-activity-link {
+ display:inline;
+ min-height:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#096755;
+ text-align:left;
+ text-decoration:underline;
+ text-underline-offset:3px;
+}
+.daily-summary .summary-activity-link:focus-visible { outline:2px solid #19664c; }
+.summary-ranks { display:inline-flex; gap:3px; margin-inline-start:5px; vertical-align:middle; }
+.summary-ranks .rankMark,.summary-ranks .rankMark:first-of-type { width:18px; height:18px; margin:0; }
+.capture-rank-trigger {
+ display:inline-grid;
+ place-items:center;
+ width:26px;
+ min-height:26px;
+ padding:0;
+ border:0;
+ border-radius:4px;
+ background:transparent;
+}
+.capture-rank-trigger:hover { background:#e6f3ed; }
+.capture-rank-trigger:focus-visible { outline:2px solid #19664c; }
+.capture-rank-dialog { width:min(640px,calc(100% - 24px)); }
+.capture-rank-scroll { overflow-x:auto; }
+.capture-rank-scroll table { width:100%; }
+.capture-rank-dialog h2 { margin:0 0 8px; }
+.capture-rank-dialog small { display:block; }
 .week-row .date-num[aria-current="date"],
 .week-row .phone-date[aria-current="date"] {
  display:grid;
@@ -129,17 +196,17 @@ dialog{padding:24px;box-shadow:0 18px 60px #0e2a2055}
 #detail{width:min(760px,95vw);scrollbar-gutter:stable}
 #viewRanks{display:flex;justify-content:space-between;align-items:center;background:#125447;color:white;border:none;width:100%;padding:12px 16px;margin:6px 0 14px;font-weight:600}
 #viewRanks:hover{background:#083e35}
-#rankPanel h2{margin:16px 0 4px}
-#rankPanel p{color:#506765;font-size:14px;line-height:1.6;margin:6px 0 14px}
-#rankPanel table{width:100%;font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
-#rankPanel th,#rankPanel td{padding:14px 8px;text-align:center;border:0;border-bottom:1px solid #dce7e1}
-#rankPanel th:first-child{text-align:left}
-#rankPanel thead{background:#eaf3ef;color:#234c46}
-#rankPanel small{display:block;color:#346459;font-size:13px;margin-top:3px}
-#rankPanel b{color:#0470a0;font-weight:700}
-#rankPanel span{color:#647574;font-size:13px}
-#rankPanel tbody tr:hover{background:#f5faf7}
-#rankPanel a{color:#145e52}
+.ranking-panel h2{margin:16px 0 4px}
+.ranking-panel p{color:#506765;font-size:14px;line-height:1.6;margin:6px 0 14px}
+.ranking-panel table{width:100%;background:white;font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.ranking-panel th,.ranking-panel td{padding:14px 8px;text-align:center;border:0;border-bottom:1px solid #dce7e1}
+.ranking-panel th:first-child{text-align:left}
+.ranking-panel thead{background:#eaf3ef;color:#234c46}
+.ranking-panel small{display:block;color:#346459;font-size:13px;margin-top:3px}
+.ranking-panel b{color:#0470a0;font-weight:700}
+.ranking-panel span{color:#647574;font-size:13px}
+.ranking-panel tbody tr:hover{background:#f5faf7}
+.ranking-panel a{color:#145e52}
 .cp-scroll th[scope=row]{white-space:nowrap}
 .rankMark{display:inline-flex;width:23px;height:23px;vertical-align:middle;margin-left:3px}
 .rankMark:first-of-type{margin-left:9px}
@@ -150,28 +217,24 @@ dialog{padding:24px;box-shadow:0 18px 60px #0e2a2055}
 .rankFeatured li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;color:#506765;font-size:14px}
 .rankFeatured strong{font-size:16px;color:var(--ink)}
 .rankFeatured li+li{border-top:1px solid var(--line)}
-.rankShortcut{padding:4px;border:0;background:transparent;vertical-align:middle;border-radius:6px}
-.rankShortcut:hover,.rankShortcut:focus-visible{background:#dcece6}
-.rankShortcut .rankMark:first-of-type{margin-left:0}
+.capture-rank-trigger .rankMark:first-of-type{margin-left:0}
 @media(max-width:720px){
  #detail{scrollbar-gutter:auto;padding:14px}
  #viewRanks{padding:11px 10px;gap:4px;font-size:15px}
  #viewRanks span{font-size:13px}
- #rankPanel table,#rankPanel tbody{display:block;min-width:0}
- #rankPanel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #rankPanel tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px;border:1px solid #cfdfda;border-radius:12px;overflow:hidden}
- #rankPanel tbody th{grid-column:1/-1;background:#eaf3ef;padding:10px 12px}
- #rankPanel tbody th small{display:inline;margin-left:8px;font-weight:400}
- #rankPanel td{padding:10px 5px;line-height:1.4;white-space:normal}
- #rankPanel td:nth-child(even){border-right:1px solid #dce7e1}
- #rankPanel td:nth-last-child(-n+2){border-bottom:none}
- #rankPanel.maxRanks td:last-child{grid-column:1/-1;background:#f5faf7;border-right:0;border-top:1px solid #dce7e1}
- #rankPanel.maxRanks td:nth-child(4){border-bottom:0}
- #rankPanel td::before{content:attr(data-label);display:block;color:#4f676a;font-size:13px;margin-bottom:2px}
- #rankPanel b{font-size:16px}
+ .ranking-panel table,.ranking-panel tbody{display:block;min-width:0}
+ .ranking-panel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ranking-panel tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px;border:1px solid #cfdfda;border-radius:12px;overflow:hidden}
+ .ranking-panel tbody th{grid-column:1/-1;background:#eaf3ef;padding:10px 12px}
+ .ranking-panel tbody th small{display:inline;margin-left:8px;font-weight:400}
+ .ranking-panel td{padding:10px 5px;line-height:1.4;white-space:normal}
+ .ranking-panel td:nth-child(even){border-right:1px solid #dce7e1}
+ .ranking-panel td:nth-last-child(-n+2){border-bottom:none}
+ .ranking-panel.maxRanks td:last-child{grid-column:1/-1;background:#f5faf7;border-right:0;border-top:1px solid #dce7e1}
+ .ranking-panel.maxRanks td:nth-child(4){border-bottom:0}
+ .ranking-panel td::before{content:attr(data-label);display:block;color:#4f676a;font-size:13px;margin-bottom:2px}
+ .ranking-panel b{font-size:16px}
  .cp-scroll th[scope=row]{white-space:normal;min-width:6em}
  .rankIcons{display:flex;gap:2px;margin-top:3px}
- .cp-scroll .rankShortcut{display:block;padding:0 0 4px}
- .rankShortcut .rankIcons{gap:2px}
  .rankMark,.rankMark:first-of-type{margin:0;width:19px;height:19px}
 }
