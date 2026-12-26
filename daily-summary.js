@@ -14,11 +14,17 @@
   <h3 id="daily-capture-title">捕捉重點</h3>
   <p class="summary-no-captures" hidden>這天沒有已收錄的捕捉重點。</p>
   <dl></dl>
+  <div class="summary-notices"></div>
  </section>`;
  calendar.after(summary);
 
  // Only encounters from active gameplay. Reward encounters stay in their activity details.
  const wildEncounters = {
+  '12 月社群日｜12/12': ['六尾','六尾（阿羅拉）','敲音猴','炎兔兒','愛吃豚','小鍛匠','波加曼'],
+  '12 月社群日｜12/13': ['索羅亞','駒刀小兵','淚眼蜥','偷兒狐','涼脊龍','圓陸鯊','單首龍'],
+  // The sources for these two showers do not state a core colour.
+  '小隕星流星雨：獵戶座': ['小隕星'],
+  '小隕星流星雨：獅子座': ['小隕星'],
   '1 月木守宮經典社群日': ['木守宮'],
   '1 月炭小侍社群日': ['炭小侍'],
   '索羅亞社群日': ['索羅亞'],
@@ -34,20 +40,69 @@
   '熱帶樂園': ['呆呆獸','大舌貝','長翅鷗','懶人獺','卡比獸']
  };
 
+ // Dates stated by the source inside a longer event: [first day, last day, names].
+ const datedCaptures = {
+  '熱帶樂園': [['2026-12-04','2026-12-07',['毽子草','蓮葉童子','蘑蘑菇','椰蛋樹（阿羅拉）']]],
+  '出門釣魚中': [['2027-01-22','2027-01-25',['寶石海星','巨翅飛魚','吼鯨王','輕飄飄','好壞星']]],
+  '曠野週': [
+   ['2026-11-11','2026-11-11',['極巨化雷吉斯奇魯']],
+   ['2026-11-12','2026-11-12',['極巨化雷吉鐸拉戈']],
+   ['2026-11-13','2026-11-13',['極巨化拉帝亞斯','極巨化拉帝歐斯']]
+  ],
+  '曠野地帶：全球': [
+   ['2026-11-14','2026-11-14',['捷克羅姆','酋雷姆（焰白酋雷姆團體戰）']],
+   ['2026-11-15','2026-11-15',['萊希拉姆','酋雷姆（闇黑酋雷姆團體戰）']]
+  ]
+ };
+ // CP rows that must not be listed for the whole event.
+ const skippedRows = {
+  // The legendary rotation is its own event, starting 12/9.
+  [championsTitle]: tables[championsRotation].map(row=>row.name),
+  // Combined row, replaced by the two dated entries above.
+  '曠野地帶：全球': [cpData.kyurem.name]
+ };
+ // The source gives a period, but not which days each boss appears.
+ const unknownDays = new Set([championsRotation,'暗影帝牙盧卡','暗影帕路奇亞']);
+ // Both raids are caught as plain Kyurem, so use that name for rankings.
+ const rankName = name => name.replace(/（(?:焰白|闇黑)酋雷姆團體戰）$/,'');
+
  const heading = summary.querySelector('h2');
  const activitySection = summary.querySelector('details');
  const activityList = summary.querySelector('.agenda');
  const captureList = summary.querySelector('dl');
+ const captureNotices = summary.querySelector('.summary-notices');
  let previousView;
 
+ // Regular low-tier raids are unconfirmed during Clone Special Raid Day.
+ function dayUnknown(item,key) {
+  return unknownDays.has(item.title) || (item.tier === 'low' && key === '2026-12-19');
+ }
+
+ function activityLink(item) {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'summary-activity-link';
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.textContent = item.title;
+  trigger.onclick = () => showDetail(item);
+  return trigger;
+ }
+
  function capturesFor(item,key) {
+  if(dayUnknown(item,key)) return [];
   if(item.tier === 's5' && ![0,6].includes(parse(key).getUTCDay())) return [];
   const raidRows = item.tier === 'low' ? lowTierByStart[item.start] : tables[item.title];
   const names = [...(raidRows || []).map(row=>row.name),...(wildEncounters[item.title] || [])];
-  if(item.kind === 'spotlight' || item.kind === 'raidHour') names.push(...(item.featured || []));
-  if(item.title === '熱帶樂園' && key >= '2026-12-04') names.push('毽子草','蓮葉童子','蘑蘑菇','椰蛋樹（阿羅拉）');
-  if(item.title === '出門釣魚中' && key >= '2027-01-22') names.push('寶石海星','巨翅飛魚','吼鯨王','輕飄飄','好壞星');
-  return names;
+  // Raid Hour titles can name a rotation or raid form, so prefer the catchable names in the table.
+  if(item.kind === 'spotlight' || (item.kind === 'raidHour' && !raidRows)) names.push(...(item.featured || []));
+  const dated = datedCaptures[item.title] || [];
+  const separate = new Set([...(skippedRows[item.title] || []),...dated.flatMap(entry=>entry[2])]);
+  const timing = item.start === item.end ? 'date' : 'span';
+  const captures = names.filter(name=>!separate.has(name)).map(name=>({name,timing}));
+  for(const [from,to,list] of dated) {
+   if(from <= key && key <= to) captures.push(...list.map(name=>({name,timing:'date'})));
+  }
+  return captures;
  }
 
  function summaryDate() {
@@ -68,14 +123,14 @@
   for(const {item,index} of matches) {
    const activity = activityList.querySelector('[data-event="'+index+'"]');
    activity.onclick = () => showDetail(item);
-   for(const name of capturesFor(item,key)) {
+   for(const {name,timing} of capturesFor(item,key)) {
     if(!collected.has(name)) collected.set(name,new Map());
-    collected.get(name).set(index,item);
+    collected.get(name).set(index,{item,timing});
    }
   }
 
   const captures = Array.from(collected,([name,sources])=>({
-   name,sources,icons:window.eventRankings?.captureIcons(name,[...sources.values()]) || []
+   name,sources,icons:window.eventRankings?.captureIcons(rankName(name),[...sources.values()].map(source=>source.item)) || []
   }));
   captures.sort((a,b)=>b.icons.length-a.icons.length);
   captureList.replaceChildren();
@@ -90,20 +145,21 @@
     term.append(group);
    }
    const links = document.createElement('dd');
-   for(const item of sources.values()) {
+   for(const {item} of sources.values()) {
     if(links.childNodes.length) links.append(' · ');
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'summary-activity-link';
-    trigger.setAttribute('aria-haspopup','dialog');
-    trigger.textContent = item.title;
-    trigger.onclick = () => showDetail(item);
-    links.append(trigger);
+    links.append(activityLink(item));
    }
    row.append(term,links);
    captureList.append(row);
   }
-  summary.querySelector('.summary-no-captures').hidden = captures.length !== 0;
+  const unknown = matches.filter(({item})=>dayUnknown(item,key));
+  captureNotices.replaceChildren(...unknown.map(({item})=>{
+   const notice = document.createElement('p');
+   notice.className = 'muted';
+   notice.append(activityLink(item),'：當天陣容待確認，詳見活動內容。');
+   return notice;
+  }));
+  summary.querySelector('.summary-no-captures').hidden = captures.length+unknown.length !== 0;
   calendar.hidden = true;
   summary.hidden = false;
   window.scrollTo(0,0);
@@ -124,8 +180,10 @@
   if(summary.hidden) return;
   summary.hidden = true;
   calendar.hidden = false;
+  resumeCalendar();
   if(previousView) {
-   previousView.trigger.focus({preventScroll:true});
+   // The calendar may have been redrawn, so look up the current day button.
+   $('calendar').querySelector('[data-day="'+previousView.trigger.dataset.day+'"]')?.focus({preventScroll:true});
    $('calendar').scrollLeft = previousView.x;
    window.scrollTo(0,previousView.y);
   }
@@ -138,7 +196,10 @@
   }
  };
  window.addEventListener('popstate',route);
- window.dailySummary = {open};
+ window.dailySummary = {
+  open,capturesFor,dayUnknown,
+  eventKeys:[wildEncounters,datedCaptures,skippedRows].flatMap(Object.keys).concat([...unknownDays])
+ };
  if(summaryDate()) {
   anchor = parse(summaryDate());
   render();

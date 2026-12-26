@@ -214,7 +214,8 @@ const $ = id => document.getElementById(id);
 const dateKey = date => date.toISOString().slice(0,10);
 const parse = key => new Date(key+'T00:00:00Z');
 const add = (date,days) => new Date(date.getTime()+days*86400000);
-const taipeiToday = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+const readTaipeiToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+let taipeiToday = readTaipeiToday();
 let anchor = parse(taipeiToday);
 const mobileView = document.documentElement.dataset.layout === 'mobile';
 let mode = 'month';
@@ -222,7 +223,23 @@ const label = date => dateKey(date).slice(5).replace('-','/');
 
 const filter=$('filter');
 for(const [key,name] of Object.entries({...categories,general:'一般活動',communityDay:'社群日',max:"極巨對戰",raidHour:'團體戰時刻',spotlight:'聚焦時刻'})) filter.add(new Option(name,key));
-filter.onchange=()=>{render();if(lowShadow.bosses[filter.value])showDetail(lowShadow);};
+let activeFilter=filter.value;
+filter.onchange=()=>{
+ // Low-tier shadow raids have a card but no calendar entries, so keep the current filter.
+ if(lowShadow.bosses[filter.value]){
+  filter.value=activeFilter;
+  showDetail(lowShadow);
+  return;
+ }
+ activeFilter=filter.value;
+ const preset=presetHiddenGroups[activeFilter];
+ if(preset){
+  hiddenGroups.clear();
+  for(const group of preset)hiddenGroups.add(group);
+  syncCategories();
+ }
+ render();
+};
 
 
 const october='https://pokemongohub.net/post/event/october-2026-events/';
@@ -525,7 +542,25 @@ for(const item of events){
 
 const groupOrder=["general","communityDay","five","mega","max","raidHour","spotlight","s5","low"];
 const groupOf=item=>item.tier||item.kind||'general';
-const hiddenGroups=new Set(["s5","low"]);
+// Groups hidden by the default and show-all choices. Any other mix appears as the custom choice.
+const presetHiddenGroups={'':["s5","low"],all:[]};
+const hiddenGroups=new Set(presetHiddenGroups['']);
+const customOption=new Option('自訂分類','custom');
+const singleFilter=()=>filter.value in presetHiddenGroups||filter.value===customOption.value?'':filter.value;
+function syncCategories(){
+ for(const control of $('category-toggles').querySelectorAll('button[data-group]')){
+  control.setAttribute('aria-pressed',String(!hiddenGroups.has(control.dataset.group)));
+ }
+ const preset=Object.keys(presetHiddenGroups).find(key=>{
+  const groups=presetHiddenGroups[key];
+  return groups.length===hiddenGroups.size&&groups.every(group=>hiddenGroups.has(group));
+ })??customOption.value;
+ const single=singleFilter();
+ if(preset!==customOption.value)customOption.remove();
+ else if(!customOption.parentNode)filter.add(customOption,2);
+ filter.value=single||preset;
+ activeFilter=filter.value;
+}
 const orderedEvents=events.map((item,index)=>({item,index})).sort((a,b)=>
  groupOrder.indexOf(groupOf(a.item))-groupOrder.indexOf(groupOf(b.item))||
  a.item.start.localeCompare(b.item.start)
@@ -534,13 +569,16 @@ $('category-toggles').onclick=event=>{
  const control=event.target.closest('button[data-group]');
  if(!control)return;
  const group=control.dataset.group;
- const wasHidden=hiddenGroups.delete(group);
- if(!wasHidden)hiddenGroups.add(group);
- control.setAttribute('aria-pressed',String(wasHidden));
+ if(!hiddenGroups.delete(group))hiddenGroups.add(group);
+ syncCategories();
  render();
 };
-const visible=item=>!hiddenGroups.has(groupOf(item))&&
- (!filter.value||groupOf(item)===filter.value||Boolean(item.bosses?.[filter.value]));
+// These filters show their group while selected, without changing the toggles.
+const filterGroups={s5:'s5',three:'low',one:'low'};
+const overrideHint=()=>hiddenGroups.has(filterGroups[filter.value])
+ ?'<p class="muted">暫時顯示'+categories[filter.value]+'，分類開關不變。</p>':'';
+const visible=item=>(!hiddenGroups.has(groupOf(item))||filterGroups[filter.value]===groupOf(item))&&
+ (!singleFilter()||groupOf(item)===filter.value||Boolean(item.bosses?.[filter.value]));
 
 const range=item=>item.time||label(parse(item.start))+(item.start===item.end?'':'–'+label(parse(item.end)));
 const mobileMonthName=item=>item.tier==='low' ? (item.stripName||item.title) : item.title;
@@ -603,6 +641,7 @@ function render(){
   $('period').textContent=label(anchor)+'～'+label(end);
   const items=orderedEvents.filter(({item})=>visible(item)&&item.start<=dateKey(end)&&item.end>=dateKey(anchor));
   $('calendar').innerHTML=items.length?'<ul class="agenda">'+items.map(({item,index})=>'<li>'+button(item,index,'','',true)+'</li>').join('')+'</ul>':'<p class="muted">這段日期沒有符合的活動。</p>';
+  $('calendar').insertAdjacentHTML('afterbegin',overrideHint());
   return;
  }
  if (mobileView) {
@@ -614,7 +653,7 @@ function render(){
  const firstOffset=(first.getUTCDay()+6)%7;
  const start=add(first,-firstOffset);
  const days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
- $('calendar').innerHTML='<div class="grid">'+Array.from({length:Math.ceil((firstOffset+days)/7)},(_,i)=>weekRow(add(start,i*7),month)).join('')+'</div>';
+ $('calendar').innerHTML=monthHint(year,month)+'<div class="grid">'+Array.from({length:Math.ceil((firstOffset+days)/7)},(_,i)=>weekRow(add(start,i*7),month)).join('')+'</div>';
  syncWeekdays();
 }
 function renderMobileMonth() {
@@ -625,10 +664,54 @@ function renderMobileMonth() {
  const offset = (first.getUTCDay()+6)%7;
  const firstWeek=add(first,-offset);
  const weeks=Array.from({length:Math.ceil((offset+count)/7)},(_,i)=>weekRow(add(firstWeek,7*i),month));
- $('calendar').innerHTML = '<div class="phone-month">'+weeks.join('')+'</div>';
+ $('calendar').innerHTML = monthHint(year,month)+'<div class="phone-month" style="touch-action:pan-y pinch-zoom">'+weeks.join('')+'</div>';
  fitMobileMonthNames();
 }
+let calendarStale=false;
+const calendarHidden=()=>$('calendar').closest('main').hidden;
+function monthHint(year,month){
+ const first=dateKey(new Date(Date.UTC(year,month,1)));
+ const last=dateKey(new Date(Date.UTC(year,month+1,0)));
+ const found=orderedEvents.some(({item})=>visible(item)&&item.start<=last&&item.end>=first);
+ return overrideHint()+(found?'':'<p class="muted">這個月沒有符合的活動。</p>');
+}
+function rerenderInPlace(){
+ const calendar=$('calendar'),x=calendar.scrollLeft,y=window.scrollY;
+ const focused=[...calendar.querySelectorAll('button')].indexOf(document.activeElement);
+ render();
+ // Anchor and filters are unchanged, so buttons keep the same order.
+ calendar.querySelectorAll('button')[focused]?.focus({preventScroll:true});
+ calendar.scrollLeft=x;
+ syncWeekdays();
+ window.scrollTo(0,y);
+}
+function flushCalendar(){
+ if(!calendarStale||calendarHidden()||$('detail').open)return;
+ calendarStale=false;
+ rerenderInPlace();
+}
+function refreshToday(){
+ if(document.visibilityState==='hidden')return;
+ const next=readTaipeiToday();
+ if(next!==taipeiToday){
+  taipeiToday=next;
+  calendarStale=true;
+ }
+ flushCalendar();
+}
+// Call after unhiding the calendar. The caller restores focus and scroll afterwards.
+function resumeCalendar(){
+ const next=readTaipeiToday();
+ if(!calendarStale&&next===taipeiToday){
+  fitMobileMonthNames();
+  return;
+ }
+ taipeiToday=next;
+ calendarStale=false;
+ render();
+}
 function fitMobileMonthNames() {
+ if(calendarHidden())return;
  const labels = [...$('calendar').querySelectorAll('.phone-event-label')];
  for (const label of labels) {
   const item = events[Number(label.parentElement.dataset.event)];
@@ -649,13 +732,64 @@ function fitMobileMonthNames() {
  }
 }
 if (mobileView) window.addEventListener('resize',fitMobileMonthNames);
+window.addEventListener('pageshow',refreshToday);
+document.addEventListener('visibilitychange',refreshToday);
+$('detail').addEventListener('close',flushCalendar);
 function shift(direction){
  anchor=mode==='week'?add(anchor,7*direction):new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+direction,1));
  render();
 }
 $('prev').onclick=()=>shift(-1);
 $('next').onclick=()=>shift(1);
-$('today').onclick=()=>{anchor=parse(taipeiToday);render();};
+// Puts today's week just below the pinned controls. Not for resuming the app, which keeps its scroll.
+function scrollToToday(){
+ const calendar=$('calendar');
+ const day=calendar.querySelector('[data-day="'+taipeiToday+'"]');
+ if(!day||calendarHidden())return;
+ const pinned=[...document.querySelectorAll('header,.calendar-controls,.weekday-header')].map(element=>{
+  const {position,top}=getComputedStyle(element);
+  return ['sticky','fixed'].includes(position)?(parseFloat(top)||0)+element.offsetHeight:0;
+ });
+ const row=day.closest('.week-row').getBoundingClientRect();
+ window.scrollTo(0,window.scrollY+row.top-Math.max(...pinned));
+ const cell=day.getBoundingClientRect(),frame=calendar.getBoundingClientRect();
+ calendar.scrollLeft+=cell.left-frame.left-(calendar.clientWidth-cell.width)/2;
+ syncWeekdays();
+}
+$('today').onclick=()=>{
+ taipeiToday=readTaipeiToday();
+ calendarStale=false;
+ mode='month';
+ anchor=parse(taipeiToday);
+ render();
+ scrollToToday();
+};
+if(mobileView){
+ let swipe=null;
+ $('calendar').addEventListener('touchstart',event=>{
+  const {clientX,clientY}=event.touches[0];
+  swipe=mode==='month'&&event.touches.length===1&&event.target.closest('.phone-month')?{x:clientX,y:clientY}:null;
+ },{passive:true});
+ $('calendar').addEventListener('touchmove',event=>{
+  if(!swipe)return;
+  const dx=Math.abs(event.touches[0].clientX-swipe.x),dy=Math.abs(event.touches[0].clientY-swipe.y);
+  // A drag that starts out vertical stays a scroll.
+  if(event.touches.length!==1||(!swipe.horizontal&&dy>10&&dy>=dx))swipe=null;
+  else if(dx>10)swipe.horizontal=true;
+ },{passive:true});
+ $('calendar').addEventListener('touchend',event=>{
+  const start=swipe;
+  swipe=null;
+  if(!start||event.touches.length)return;
+  const {clientX,clientY}=event.changedTouches[0];
+  const dx=clientX-start.x,dy=clientY-start.y;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*2)return;
+  // Keep the finished swipe from also clicking the date or event under the finger.
+  if(event.cancelable)event.preventDefault();
+  shift(dx<0?1:-1);
+ });
+ $('calendar').addEventListener('touchcancel',()=>{swipe=null;});
+}
 for(const view of ['month','week']) $(view).onclick=()=>{mode=view;render();};
 $('calendar').onclick=event=>{
  const day=event.target.closest('[data-day]');
@@ -933,3 +1067,4 @@ if (dataUpdated) {
  dataUpdated.parentElement.hidden = false;
 }
 render();
+scrollToToday();
