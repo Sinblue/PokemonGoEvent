@@ -44,6 +44,7 @@ window.eventRankings=(()=>{
  const extra={
    'Pokémon GO × Duolingo 限時調查':'皮卡丘 喵喵 聒噪鳥 路卡利歐',
    'GO Pass：12 月':'酋雷姆',
+   'GO Pass：1 月':'萊希拉姆',
    '冬日假期':'信使鳥 迷你冰 幾何雪花 蔓藤怪 帕底亞烏波',
    '冬日禮物限時調查':'信使鳥 樹才怪 小炭仔',
    '鈴鐺響孵化日':'鈴鐺響',
@@ -57,6 +58,7 @@ window.eventRankings=(()=>{
  const heads=['大師','高級','超級','PvE 攻擊手','極巨對戰'];
  // GO Hub Max Attack damage by move type, checked 2026-12-18.
  const maxRanks={
+   千面避役:[['水',1]],'顫弦蠑螈（高調的樣子）':[['電',1]],'顫弦蠑螈（低調的樣子）':[['電',1]],
    伊布:[['一般',29]],水伊布:[['水',10]],雷伊布:[['電',5]],火伊布:[['火',5]],
    太陽伊布:[['超能力',4]],月亮伊布:[['惡',16]],葉伊布:[['草',5],['一般',9]],
    冰伊布:[['冰',2]],仙子伊布:[['妖精',3],['一般',10]],
@@ -71,7 +73,7 @@ window.eventRankings=(()=>{
  const limits={3:20,4:10};
  const ranked=(v,i)=>i in limits?v.some(([,n])=>n<=limits[i]):!!v;
  const megaForms={噴火龍:['超級噴火龍Ｘ','超級噴火龍Ｙ']};
- const cpNames=name=>name.replace(/^(極巨化|複製|假日服飾|節慶裝飾|戴著派對禮帽的|戴著蝴蝶結的|戴著新年裝飾品的|戴馬拉松遮陽帽的)/,'');
+ const cpNames=name=>name.replace(/^(超極巨化|極巨化|複製|假日服飾|節慶裝飾|戴著派對禮帽的|戴著蝴蝶結的|戴著新年裝飾品的|戴馬拉松遮陽帽的)/,'');
  function targets(name,columns){
    const base=cpNames(name);
    const forms=[base];

@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-20T23:34:24+08:00';
+const dataUpdatedAt = '2026-12-27T08:09:42+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -362,7 +362,7 @@ events.push(
   summary:'免費路線可遇見酋雷姆，有機會遇見異色。已解鎖獎勵須於 1/7 10:00 前領取。豪華版達 20 級可領限時孵化器，有效至 1/12 10:00。',
   links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/go-pass-december-2026']]},
  {title:'Daydream Destinations 新賽季開始',mobileShortName:'新賽季',start:'2026-12-01',end:'2026-12-01',kind:'general',time:'12/1 10:00',
-  summary:'本賽季至 2027/3/1 10:00。超極巨化千面避役於 12/5 的極巨對戰日登場，超極巨化顫弦蠑螈的日期待公布。',
+  summary:'本賽季至 2027/3/1 10:00。超極巨化千面避役於 12/5 的極巨對戰日登場，Leek Duck 列出 1/23 主打超極巨化顫弦蠑螈，詳見當日場次。',
   links:[['官方賽季公告','https://pokemongo.com/seasons/daydream-destinations']]},
  {title:'GO 對戰聯盟新賽季首週',start:'2026-12-02',end:'2026-12-09',kind:'general',time:'12/2 05:00–12/9 05:00',
   summary:'超級聯盟、高級聯盟與大師聯盟皆開放超級進化寶可夢。勝場獎勵星星沙子 ×4，不含每組對戰結算獎勵。',
@@ -433,6 +433,7 @@ for(const [label,date,time,summary,url] of [
  ['聯名慶典','2026-12-16','12/16 20:00','Pokémon Champions 聯名活動與 GO 點數累積於 12/14 20:00 結束。',championsAnnouncement],
  ['冬日假期','2026-12-30','12/30 20:00','冬日假期活動與 GO 點數累積於 12/28 20:00 結束。',winterHolidayAnnouncement],
  ['12 月','2027-01-07','1/7 10:00','12 月 GO Pass 點數累積於 1/5 10:00 結束。','https://pokemongo.com/zh-Hant/news/go-pass-december-2026'],
+ ['1 月','2027-02-04','2/4 10:00','1 月 GO Pass 點數累積於 2/2 10:00 結束。豪華版亮晶晶首飾於 2/7 23:59 到期。','https://pokemongo.com/zh-Hant/news/go-pass-january-2027'],
  ['冬季遠足','2027-01-13','1/13 20:00','冬季遠足 GO Pass 點數累積於 1/11 20:00 結束。',winterMarathonAnnouncement],
  ['出門釣魚中','2027-01-27','1/27 20:00','出門釣魚中 GO Pass 點數累積於 1/25 20:00 結束。',fishingAnnouncement]
 ]){
@@ -444,8 +445,24 @@ events.push({title:'2027 新年活動',start:'2026-12-29',end:'2027-01-04',kind:
   raids:['一星：戴著派對禮帽的皮卡丘、戴著蝴蝶結的胖丁、戴著新年裝飾品的咕咕，皆有機會遇見異色。'],
   other:['限時調查三選一：投曲球可遇見凱西與伽勒爾魔牆人偶，轉補給站可遇見長尾怪手與沙奈朵，捕捉時用樹果可遇見象牙豬與球球海獅。1/4 20:00 前須完成並領獎。','田野調查可獲得 2,027 星星沙子，或遇見凱西、長尾怪手和球球海獅。','活動 2 公里蛋包含利歐路、毒電嬰、小卡比獸與其他幼年寶可夢，完整名單見官方公告。','12/30 02:00 起，保證亮晶晶交換上限由 45 提高至 55。自 2021 年或更早就存放在寶可夢盒內的寶可夢，符合條件且未達上限時，交換可保證亮晶晶。']
  },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/new-years-2027'],['Leek Duck 場次',leekEvents+'new-years-2027/']]});
+// 2026-12-27 台灣查核
+events.push(
+ {title:'GO Pass：1 月',start:'2027-01-05',end:'2027-02-02',kind:'general',time:'1/5 10:00–2/2 10:00',
+  summary:'免費路線可遇見萊希拉姆，有機會遇見異色。1/30、1/31 每日 GO 點數無上限。已解鎖獎勵可領至 2/4 10:00。',
+  sections:{bonuses:['1 級增加友誼升級 XP，團體戰友誼傷害加成加倍。','25 級每日可開 40 份、轉得 125 份友情禮物，包包可多放 10 份。豪華版分別為 50、150、20 份。','50 級散步小薰香時間加倍，75 級增加孵蛋星星沙子與 XP。'],other:['豪華版亮晶晶首飾於 2/7 23:59 到期。']},
+  links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/go-pass-january-2027']]},
+ {title:'超極巨化千面避役極巨對戰補償場',mobileShortName:'千面避役補償',start:'2027-01-17',end:'2027-01-17',kind:'general',time:'1/17 14:00–17:00',
+  summary:'補辦 12/5 受技術問題影響的場次，限 GMT+8 至 GMT+14，包含台灣。',
+  sections:{bonuses:['能量點增加且刷新加快，全部開放超極巨對戰。能量點極巨粒子 ×8，每日蒐集上限 1,600，當天最多 3 次特殊交換。','1/17 00:00–17:00 探索極巨粒子 ×2、距離縮至 1/4，須先領完「看看附近」可領的粒子。','1/17 08:00–17:00 遠距團體戰每日上限提高至 20 次。'],
+   raids:['六星極巨對戰：超極巨化千面避役。'],other:['受影響地區原購票者會自動收到補發的入場券、限時調查與加碼，未購票者無法補買。']},
+  links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/gmax-inteleon-returns'],['Leek Duck 補償場',leekEvents+'gigantamax-inteleon-max-battle-day-makeup/']]},
+ {title:'超極巨化顫弦蠑螈極巨對戰日',mobileShortName:'極巨顫弦蠑螈',start:'2027-01-23',end:'2027-01-23',kind:'general',time:'1/23 14:00–17:00（官方時間待確認）',
+  summary:'官方已公布日期。主打、時段與加碼依 Leek Duck，待官方確認。',
+  sections:{shiny:['有機會遇見異色。'],bonuses:['能量點增加且刷新加快，全部開放超極巨對戰。能量點極巨粒子 ×8，每日蒐集上限 1,600，當天最多 3 次特殊交換。','1/23 00:00–17:00 探索極巨粒子 ×2、距離縮至 1/4，須先領完「看看附近」可領的粒子。','1/23 08:00–1/24 12:00 遠距團體戰每日上限提高至 20 次。'],
+   raids:['六星極巨對戰：超極巨化顫弦蠑螈。擊敗後才會知道是高調或低調的樣子。']},
+  links:[['官方日期公告',decemberSources.dates],['Leek Duck 場次',leekEvents+'gigantamax-toxtricity-max-battle-day-2027/']]}
+);
 for(const [date,title,kind,time,url] of [
- ['2027-01-23','極巨對戰日','general','1/23 14:00–17:00',leekEvents+'max-battle-day-january-2027/'],
  ['2027-01-30','極致超級團體戰日','general','1/30 14:00–17:00',leekEvents]
 ]){
  events.push({title,start:date,end:date,kind,time:time+'（Leek Duck，官方時間待確認）',
@@ -953,6 +970,11 @@ tables[johtoRaidBosses]=[
 tables['超級大嘴娃']=[addCP('大嘴娃','877–934','1096–1167','下雪／陰天',hub+'303/iv-chart')];
 tables['超級大鋼蛇']=[addCP('大鋼蛇','1308–1379','1635–1724','下雪／晴天',hub+'208/iv-chart')];
 tables['萊希拉姆']=[addCP('萊希拉姆','2217–2307','2771–2884','晴天／強風',hub+'643/iv-chart')];
+tables['超極巨化千面避役極巨對戰補償場']=tables['超極巨化千面避役極巨對戰日'];
+tables['超極巨化顫弦蠑螈極巨對戰日']=[
+ addCP('超極巨化顫弦蠑螈（高調的樣子）','1413–1486',null,null,hub+'849-Amped'),
+ addCP('超極巨化顫弦蠑螈（低調的樣子）','1413–1486',null,null,hub+'849-Low_Key')
+];
 tables['暗影帕路奇亞']=[{...addCP('暗影帕路奇亞','2118–2280','2648–2850','下雨／強風',hub+'484-Shadow/iv-chart'),purifyCP:{lv20:2244,lv25:2805}}];
 for(const name of ['雷吉鐸拉戈',championsRotation,'鳳王','洛奇亞',therianRaidBosses,'超級拉帝歐斯','超級拉帝亞斯',johtoRaidBosses,'萊希拉姆']){
  tables[name+'團體戰時刻']=tables[name];
