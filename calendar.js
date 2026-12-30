@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-27T08:09:42+08:00';
+const dataUpdatedAt = '2026-12-30T08:01:28+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -442,9 +442,9 @@ for(const [label,date,time,summary,url] of [
 events.push({title:'2027 新年活動',start:'2026-12-29',end:'2027-01-04',kind:'general',time:'12/29 10:00–1/4 20:00',
  sections:{
   bonuses:['田野調查與限時調查的異色凱西、長尾怪手和球球海獅機率提高。'],
-  raids:['一星：戴著派對禮帽的皮卡丘、戴著蝴蝶結的胖丁、戴著新年裝飾品的咕咕，皆有機會遇見異色。'],
+  raids:['一星：戴著派對禮帽的皮卡丘、戴著蝴蝶結的胖丁、戴著新年裝飾品的咕咕，皆有機會遇見異色。','三星（12/30 06:00–1/4 20:00）：伽勒爾魔牆人偶、波士可多拉、洗翠冰岩怪。'],
   other:['限時調查三選一：投曲球可遇見凱西與伽勒爾魔牆人偶，轉補給站可遇見長尾怪手與沙奈朵，捕捉時用樹果可遇見象牙豬與球球海獅。1/4 20:00 前須完成並領獎。','田野調查可獲得 2,027 星星沙子，或遇見凱西、長尾怪手和球球海獅。','活動 2 公里蛋包含利歐路、毒電嬰、小卡比獸與其他幼年寶可夢，完整名單見官方公告。','12/30 02:00 起，保證亮晶晶交換上限由 45 提高至 55。自 2021 年或更早就存放在寶可夢盒內的寶可夢，符合條件且未達上限時，交換可保證亮晶晶。']
- },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/new-years-2027'],['Leek Duck 場次',leekEvents+'new-years-2027/']]});
+ },links:[['官方繁中公告','https://pokemongo.com/zh-Hant/news/new-years-2027'],['Leek Duck 場次',leekEvents+'new-years-2027/'],['Leek Duck 12/30 起團體戰','https://leekduck.com/raids/new-years-2027-therian-formes.html']]});
 // 2026-12-27 台灣查核
 events.push(
  {title:'GO Pass：1 月',start:'2027-01-05',end:'2027-02-02',kind:'general',time:'1/5 10:00–2/2 10:00',
@@ -894,7 +894,10 @@ const tables={
  '2027 新年活動':[
   addCP('戴著派對禮帽的皮卡丘','493–536','616–670','下雨','https://leekduck.com/raids/new-years-2027'),
   addCP('戴著蝴蝶結的胖丁','370–413','463–517','局部多雲／陰天','https://leekduck.com/raids/new-years-2027'),
-  addCP('戴著新年裝飾品的咕咕','349–387','436–484','局部多雲／強風','https://leekduck.com/raids/new-years-2027')
+  addCP('戴著新年裝飾品的咕咕','349–387','436–484','局部多雲／強風','https://leekduck.com/raids/new-years-2027'),
+  addCP('伽勒爾魔牆人偶','1117–1181','1396–1477','下雪／強風','https://leekduck.com/raids/new-years-2027-therian-formes.html'),
+  addCP('波士可多拉','1636–1714','2045–2143','下雪／局部多雲','https://leekduck.com/raids/new-years-2027-therian-formes.html'),
+  addCP('洗翠冰岩怪','1892–1975','2365–2469','下雪／局部多雲','https://leekduck.com/raids/new-years-2027-therian-formes.html')
  ],
  [championsRotation]:[
   addCP('拉帝亞斯','1921–2006','2402–2507','強風',hub+'380/iv-chart'),
