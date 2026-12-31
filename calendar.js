@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-30T08:01:28+08:00';
+const dataUpdatedAt = '2026-12-31T20:16:34+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -69,11 +69,22 @@ const decemberRotations=[
 }));
 const shadowDialga={
  ...raid('2026-12-02','2027-01-05','暗影帝牙盧卡',{s5:'暗影帝牙盧卡'},'a','12/2 06:00–1/5（輪替截止時間待確認）'),
- summary:'有機會遇見異色。GO Hub 月報列為週末出現。Leek Duck 個別場次列 1/5 22:00 結束，當期陣容頁列 1/5 20:00。實際出現日與開場時間請以遊戲內道館為準。',
- links:[['官方 12 月更新',decemberUpdate],['Leek Duck 輪替',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/'],['Leek Duck 當期陣容','https://leekduck.com/raid-bosses/'],['GO Hub 12 月月報','https://pokemongohub.net/post/event/pokemon-go-december-2026-events/']]
+ summary:'有機會遇見異色。GO Hub 月報列為週末出現。官方只列至 1/5，Leek Duck 當期陣容列 20:00、個別場次列 22:00，GO Hub 暗影頭目表列約 21:30。實際出現日與開場時間請以遊戲內道館為準。',
+ links:[['官方 12 月更新',decemberUpdate],['Leek Duck 輪替',leekEvents+'shadow-dialga-in-shadow-raids-december-2026/'],['Leek Duck 當期陣容','https://leekduck.com/raid-bosses/'],['GO Hub 暗影頭目表',sources[0][1]],['GO Hub 12 月月報','https://pokemongohub.net/post/event/pokemon-go-december-2026-events/']]
 };
+// 2026-12-31 台灣查核。12/29 10:00 只有一星換成新年活動陣容。
+const december29Lineup='https://leekduck.com/raids/raid-lineup-december-29-2026.html';
 const groupedEvents=[...rotations.filter(item=>!eventRaidDates.has(item.start)),raid('2026-10-28','2026-11-08','超級勾魂眼',{mega:'超級勾魂眼'},'a'),...weekends,
  ...decemberRotations,shadowDialga,
+ {
+  ...raid('2026-12-29','2026-12-29','三星／一星團體戰',{
+   three:'雷丘（阿羅拉）、火爆猴、阿勃梭魯',one:'腕力、妙喵、冰寶、鹽石寶'
+  },'low','12/29 一星 06:00–10:00，三星 06:00 起（截止時間待確認）'),
+  summary:'10:00 起一星換成新年活動陣容，三星維持不變。Leek Duck 的三星欄列至 20:00，The Silph Road 記錄整批頭目至約 21:30。',
+  links:[['Leek Duck 早場陣容',december29Lineup],['Leek Duck 新年首日','https://leekduck.com/raids/new-years-2027.html'],
+   ['早場時段紀錄','https://www.reddit.com/r/TheSilphRoad/comments/1yw0pou/raid_boss_rotation_following_the_end_of_the/'],
+   ['10:00 後時段紀錄','https://www.reddit.com/r/TheSilphRoad/comments/1yw0y3m/raid_boss_rotation_for_the_new_years_2027_event/']]
+ },
  ...[
   ['2026-12-01','2026-12-01','12/1 06:00–10:00','皮可西、老翁龍、詭角鹿','海星星、食夢夢、哥德寶寶、樹枕尾熊',
    'https://www.reddit.com/r/TheSilphRoad/comments/1y9kkg6/raid_bosses_have_changed_following_the_end_of_the/'],
@@ -1019,7 +1030,16 @@ const lowTierByStart={
   ['銅鏡怪','305–344','381–430','下雪／強風'],
   ['傘電蜥','489–533','612–666','下雨／局部多雲'],
   ['咚咚鼠','991–1051','1239–1315','下雨／陰天']
- ].map(row=>addCP(...row,currentRaids))
+ ].map(row=>addCP(...row,currentRaids)),
+ '2026-12-29':[
+  ['雷丘（阿羅拉）','1238–1306','1548–1633','下雨／強風'],
+  ['火爆猴','1239–1307','1549–1634','陰天'],
+  ['阿勃梭魯','1370–1443','1712–1805','霧'],
+  ['腕力','678–730','848–913','陰天'],
+  ['妙喵','669–719','837–899','強風'],
+  ['冰寶','645–694','806–868','下雪'],
+  ['鹽石寶','508–552','635–690','局部多雲']
+ ].map(row=>addCP(...row,december29Lineup))
 };
 function catchCP(item){
  const rows=item.tier==='low'?lowTierByStart[item.start]:tables[item.title];
