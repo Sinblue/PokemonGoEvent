@@ -1,48 +1,122 @@
-body { margin: 0; }
-header { padding: max(18px, env(safe-area-inset-top)) 16px 14px; }
-
-main { max-width: 660px; padding: 0 12px max(24px, env(safe-area-inset-bottom)); }
-.calendar-controls { position: static; }
-.controls-content { max-height: none; overflow: visible; }
-.toolbar, .nav { display: flex; flex-wrap: nowrap; gap: 4px; }
-.toolbar { align-items: center; margin: 8px 0; }
-.nav { align-items: center; }
-.nav h2 { margin: 0; font-size: clamp(13px, 4vw, 18px); white-space: nowrap; }
-.nav button { padding: 6px clamp(3px, 1.4vw, 8px); font-size: clamp(13px, 4vw, 16px); white-space: nowrap; }
-.nav button, .tools select, .tools button, .phone-filters summary { min-height: 44px; }
-.phone-filters { padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: white; }
-.phone-filters summary { align-content: center; cursor: pointer; font-weight: 650; }
-.phone-filters[open] { padding-bottom: 12px; }
-.phone-filters .category-toggles { display: flex; flex-wrap: wrap; }
-#weekday-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 12; background: var(--paper); box-shadow: 0 1px 0 var(--line); }
-#weekday-header .week-head { min-width: 0; }
-#calendar.calendar-scroll { overflow: visible; min-width: 0; }
-.agenda { padding: 2px 10px; }
-.agenda li { padding: 3px 0; }
-.agenda .event { white-space: normal; overflow-wrap: anywhere; text-align: left; min-height: 44px; line-height: 1.45; }
-.phone-month { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; background: white; overflow: clip; }
-.phone-month .week-row { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); }
-.phone-month .week-row { min-height: 60px; grid-template-rows: 30px; grid-auto-rows: minmax(24px, auto); row-gap: 2px; border-top: 1px solid var(--line); padding-bottom: 5px;
- background: repeating-linear-gradient(to right, transparent 0 calc(100% / 7 - 1px), #e8eeeb calc(100% / 7 - 1px) calc(100% / 7)); }
-.phone-date { grid-row: 1; justify-self: center; min-width: 30px; padding: 2px; background: transparent; border: 0; font-weight: 650; }
-.phone-date.outside { opacity: .55; }
-.phone-month .event.span {
- align-self: stretch;
- min-width: 0;
- min-height: 24px;
- margin: 0 1px;
- padding: 3px;
- font-size: 12px;
- line-height: 18px;
- text-align: left;
+/* Keep navigation and weekdays on screen when the month opens at today's week. */
+:root {
+  --gutter: 10px;
+  --max: 690px;
+  --radius: 13px;
+  --mast: calc(58px + env(safe-area-inset-top, 0px));
+  --bar: 60px;
 }
+html { scroll-padding-top: calc(var(--mast) + var(--bar) + 38px); }
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+.masthead { position: relative; padding-top: env(safe-area-inset-top); gap: 6px; }
+h1 { font-size: clamp(16px, 4.8vw, 20px); gap: 8px; }
+.brand-mark { width: 29px; height: 29px; padding: 5px; border-radius: 9px; }
+.appearance label span, .phone-filters summary span { display: none; }
+.appearance.segmented label { padding-inline: 0; }
+.phone-filters summary {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--control);
+  font-size: 14px;
+}
+.phone-filters summary svg { width: 20px; height: 20px; }
+.phone-filters[open] summary { color: var(--accent); background: var(--hover); }
+body:has(.daily-summary:not([hidden])) .phone-filters { display: none; }
+.filter-sheet {
+  position: absolute;
+  inset: calc(100% + 4px) var(--gutter) auto auto;
+  width: min(368px, 100% - 2 * var(--gutter));
+  max-height: calc(100dvh - var(--mast) - env(safe-area-inset-bottom) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  border-radius: 21px;
+  box-shadow: var(--float);
+}
+.category-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
+.category-toggles button { font-size: 14px; padding-inline: 6px; gap: 8px; }
+.tools { display: flex; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); gap: 8px; width: 100%; }
+.tools label { left: 9px; }
+.tools select { width: 0; flex: 1; padding: 0 3px 0 30px; font-size: 16px; max-width: none; }
+#shadow { padding-inline: 8px; }
+.controls-content { display: flex; justify-content: space-between; gap: 3px; height: var(--bar); padding: 0; }
+.nav { gap: 0; min-width: 0; }
+.nav button { font-size: 14px; padding-inline: 7px; white-space: nowrap; }
+#prev, #next { flex: 0 0 44px; }
+#prev svg, #next svg { width: 19px; height: 19px; }
+#period { font-size: clamp(14px, 4vw, 18px); min-width: 0; }
+#today { margin-left: 1px; min-width: 44px; }
+.nav.segmented button { padding-inline: 10px; }
+#month svg, #week svg { display: none; }
+.weekday-header { position: sticky; z-index: 9; top: calc(var(--mast) + var(--bar)); box-shadow: 0 1px var(--line), 0 -14px var(--paper); }
+.weekday { padding: 7px 0; }
+.week-head { min-width: 0; }
+.calendar-scroll { overflow: visible; }
+.phone-month .week-row {
+  min-height: 62px;
+  grid-auto-rows: minmax(24px, auto);
+  row-gap: 3px;
+  padding-bottom: 6px;
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 7 - 1px), var(--line) calc(100% / 7 - 1px) calc(100% / 7));
+}
+.phone-date { justify-self: stretch; }
+.phone-month .event {
+  align-self: stretch;
+  min-height: 24px;
+  margin-inline: 1px;
+  padding: 3px;
+  line-height: 18px;
+  font-size: 12px;
+  border-radius: 5px;
+  box-shadow: inset 2px 0 var(--hue);
+}
+.phone-month .left { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.phone-month .right { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .phone-event-label {
- display: -webkit-box;
- -webkit-box-orient: vertical;
- -webkit-line-clamp: 2;
- white-space: normal;
- overflow-wrap: anywhere;
- overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
 }
 .phone-event-label.measuring { display: block; white-space: nowrap; }
-dialog { max-width: calc(100vw - 20px); padding: 16px; overflow-wrap: anywhere; }
+.agenda { padding: 8px; gap: 6px; }
+.agenda .event { padding: 10px 12px; font-size: 14px; }
+.calendar-updated { font-size: 11px; }
+@media (min-width: 375px) {
+  .phone-filters summary { padding-inline: 4px; }
+  .phone-filters summary span { display: inline; }
+}
+@media (min-width: 420px) {
+  :root { --gutter: 14px; }
+  .phone-filters summary { padding-inline: 10px; }
+  .nav.segmented button { padding-inline: 14px; }
+}
+@media (min-width: 540px) {
+  .appearance label span, #month svg, #week svg { display: inline; }
+  .appearance.segmented label { padding-inline: 14px; }
+}
+@media (max-width: 365px) {
+  :root { --gutter: 5px; }
+  .masthead { gap: 2px; }
+  .brand-mark { width: 26px; height: 26px; }
+  h1 { gap: 5px; font-size: clamp(15px, 4.6vw, 17px); }
+  #period { font-size: clamp(12px, 3.8vw, 14px); }
+  .nav button, .nav.segmented button { padding-inline: 5px; font-size: 13px; }
+  .category-toggles button { padding-inline: 2px; font-size: 13px; }
+  .tools label { display: none; }
+  .tools select { padding-inline: 4px; }
+  .phone-month .event { padding-inline: 3px 1px; }
+}
+@media (max-height: 480px) {
+  :root { --mast: 0px; --bar: 52px; }
+  header { position: relative; }
+  .masthead { height: auto; min-height: 52px; }
+  .filter-sheet { max-height: calc(100dvh - 72px); }
+}

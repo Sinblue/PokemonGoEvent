@@ -766,6 +766,8 @@ $('detail').addEventListener('close',flushCalendar);
 function shift(direction){
  anchor=mode==='week'?add(anchor,7*direction):new Date(Date.UTC(anchor.getUTCFullYear(),anchor.getUTCMonth()+direction,1));
  render();
+ // Pinned controls can change periods even while the viewport is near the bottom.
+ window.scrollTo(0,0);
 }
 $('prev').onclick=()=>shift(-1);
 $('next').onclick=()=>shift(1);
@@ -818,7 +820,12 @@ if(mobileView){
  });
  $('calendar').addEventListener('touchcancel',()=>{swipe=null;});
 }
-for(const view of ['month','week']) $(view).onclick=()=>{mode=view;render();};
+for(const view of ['month','week']) $(view).onclick=()=>{
+ const changed=mode!==view;
+ mode=view;
+ render();
+ if(changed)window.scrollTo(0,0);
+};
 $('calendar').onclick=event=>{
  const day=event.target.closest('[data-day]');
  if(day){window.dailySummary?.open(day);return;}

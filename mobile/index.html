@@ -2,23 +2,82 @@
 <html lang="zh-Hant" data-layout="mobile">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#103a3a">
+<meta name="theme-color" content="#17171a">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/calendar-192.png">
 <title>Pokemon Go Event</title>
 <link rel="stylesheet" href="../calendar.css">
 <link rel="stylesheet" href="./mobile.css">
 
-<header><h1>Pokemon Go Event</h1></header>
+<header>
+  <div class="masthead">
+    <h1><svg aria-hidden="true" class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M7.5 2.5v4m9-4v4M3 9.5h18"/><circle cx="8" cy="14" r=".6"/><circle cx="12" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/><circle cx="8" cy="17.5" r=".6"/></svg>Pokemon Go Event</h1>
+    <details class="phone-filters">
+      <summary aria-label="篩選活動" title="篩選活動"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg><span>篩選</span></summary>
+      <div class="filter-sheet">
+        <div id="category-toggles" class="legend category-toggles" role="group" aria-label="顯示或隱藏活動分類">
+          <button type="button" data-group="general" aria-pressed="true" aria-controls="calendar"><span class="general" aria-hidden="true"></span>一般活動</button>
+          <button type="button" data-group="communityDay" aria-pressed="true" aria-controls="calendar"><span class="community-day" aria-hidden="true"></span>社群日</button>
+          <button type="button" data-group="five" aria-pressed="true" aria-controls="calendar"><span class="five-a" aria-hidden="true"></span><span class="five-b" aria-hidden="true"></span>五星</button>
+          <button type="button" data-group="mega" aria-pressed="true" aria-controls="calendar"><span class="mega-a" aria-hidden="true"></span><span class="mega-b" aria-hidden="true"></span>超級</button>
+          <button type="button" data-group="max" aria-pressed="true" aria-controls="calendar"><span class="max-a" aria-hidden="true"></span><span class="max-b" aria-hidden="true"></span>極巨對戰</button>
+          <button type="button" data-group="raidHour" aria-pressed="true" aria-controls="calendar"><span class="raid-hour" aria-hidden="true"></span>團體戰時刻</button>
+          <button type="button" data-group="spotlight" aria-pressed="true" aria-controls="calendar"><span class="spotlight" aria-hidden="true"></span>聚焦時刻</button>
+          <button type="button" data-group="s5" aria-pressed="false" aria-controls="calendar"><span class="shadow-a" aria-hidden="true"></span><span class="shadow-b" aria-hidden="true"></span>暗影五星</button>
+          <button type="button" data-group="low" aria-pressed="false" aria-controls="calendar"><span class="low" aria-hidden="true"></span>三星／一星</button>
+        </div>
+        <div class="tools">
+          <label for="filter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg><span>細項篩選</span></label>
+          <select id="filter" autocomplete="off"><option value="">預設活動</option><option value="all">全部活動</option></select>
+          <button id="shadow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8.5 3v6c0 5-4.5 9-8.5 11-4-2-8.5-6-8.5-11V5Z"/><path d="M12 6v11c2.2-1.2 4.6-4 4.6-6.7V7.6Z" fill="currentColor" stroke="none"/></svg>低星暗影陣容</button>
+        </div>
+      </div>
+    </details>
+    <div class="appearance segmented" role="radiogroup" aria-label="介面配色">
+      <label title="月光石 · 淺色"><input id="moonstone" aria-label="月光石淺色" type="radio" name="appearance" value="#f8f8fa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>月光石</span></label>
+      <label title="黑曜石 · 深色"><input id="obsidian" aria-label="黑曜石深色" type="radio" name="appearance" value="#17171a" checked><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg><span>黑曜石</span></label>
+    </div>
+  </div>
+</header>
 <main>
-<section class="calendar-controls" aria-label="行事曆控制項"><div class="controls-content">
-<div class="toolbar"><div class="nav"><button id="prev" aria-label="上一期">&lt;</button><h2 id="period" aria-live="polite"></h2><button id="next" aria-label="下一期">&gt;</button><button id="today">今天</button></div><div class="nav"><button id="month">月曆</button><button id="week">七天</button></div></div>
-<details class="phone-filters"><summary>篩選活動</summary><div id="category-toggles" class="legend category-toggles" role="group" aria-label="顯示或隱藏活動分類"><button type="button" data-group="general" aria-pressed="true" aria-controls="calendar"><span class="general" aria-hidden="true"></span>一般活動</button><button type="button" data-group="communityDay" aria-pressed="true" aria-controls="calendar"><span class="community-day" aria-hidden="true"></span>社群日</button><button type="button" data-group="five" aria-pressed="true" aria-controls="calendar"><span class="five-a" aria-hidden="true"></span><span class="five-b" aria-hidden="true"></span>五星</button><button type="button" data-group="mega" aria-pressed="true" aria-controls="calendar"><span class="mega-a" aria-hidden="true"></span><span class="mega-b" aria-hidden="true"></span>超級</button><button type="button" data-group="max" aria-pressed="true" aria-controls="calendar"><span class="max-a" aria-hidden="true"></span><span class="max-b" aria-hidden="true"></span>極巨對戰</button><button type="button" data-group="raidHour" aria-pressed="true" aria-controls="calendar"><span class="raid-hour" aria-hidden="true"></span>團體戰時刻</button><button type="button" data-group="spotlight" aria-pressed="true" aria-controls="calendar"><span class="spotlight" aria-hidden="true"></span>聚焦時刻</button><button type="button" data-group="s5" aria-pressed="false" aria-controls="calendar"><span class="shadow-a" aria-hidden="true"></span><span class="shadow-b" aria-hidden="true"></span>暗影五星</button><button type="button" data-group="low" aria-pressed="false" aria-controls="calendar"><span class="low" aria-hidden="true"></span>三星／一星</button></div><div class="tools"><label for="filter">細項篩選</label><select id="filter" autocomplete="off"><option value="">預設活動</option><option value="all">全部活動</option></select><button id="shadow">低星暗影陣容</button></div></details></div></section>
-<div id="weekday-header" class="weekday-header"><div class="week-head"><div class="weekday">一</div><div class="weekday">二</div><div class="weekday">三</div><div class="weekday">四</div><div class="weekday">五</div><div class="weekday">六</div><div class="weekday">日</div></div></div>
-<div id="calendar" class="calendar-scroll"></div>
-<footer class="calendar-updated" hidden>資料最後更新 <time id="data-updated"></time>（台灣時間）</footer>
+  <section class="calendar-controls" aria-label="行事曆控制項">
+    <div class="controls-content">
+      <div class="toolbar">
+        <div class="nav">
+          <button id="prev" aria-label="上一期"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <h2 id="period" aria-live="polite"></h2>
+          <button id="next" aria-label="下一期"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          <button id="today">今天</button>
+        </div>
+        <div class="nav segmented" role="group" aria-label="行事曆檢視">
+          <button id="month"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="17" height="17" x="3.5" y="3.5" rx="3"/><path d="M4 9h16M4 14.5h16M9 4v16m5.5-16v16"/></svg>月曆</button>
+          <button id="week"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>七天</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="weekday-header" class="weekday-header"><div class="week-head"><div class="weekday">一</div><div class="weekday">二</div><div class="weekday">三</div><div class="weekday">四</div><div class="weekday">五</div><div class="weekday">六</div><div class="weekday">日</div></div></div>
+  <div id="calendar" class="calendar-scroll"></div>
+  <footer class="calendar-updated" hidden>資料最後更新 <time id="data-updated"></time>（台灣時間）</footer>
 </main>
-<dialog id="detail"><form method="dialog"><button>關閉</button></form><div id="body"></div></dialog>
+<dialog id="detail"><form method="dialog"><button aria-label="關閉">關閉</button></form><div id="body"></div></dialog>
+<script>
+// Keep the browser chrome in sync with the selected palette.
+document.querySelector('.appearance').addEventListener('change', event => {
+  document.querySelector('meta[name="theme-color"]').content = event.target.value;
+});
+// Dismiss the compact filter panel without changing the selection.
+const phoneFilters = document.querySelector('.phone-filters');
+document.addEventListener('click', event => {
+  if (!phoneFilters.contains(event.target)) phoneFilters.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && phoneFilters.open && !document.querySelector('dialog[open]')) {
+    phoneFilters.open = false;
+    phoneFilters.querySelector('summary').focus();
+  }
+});
+</script>
 <script src="../rank-data.js"></script>
 <script src="../rankings.js"></script>
 <script src="../calendar.js"></script>

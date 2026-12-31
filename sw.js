@@ -1,5 +1,5 @@
 const cachePrefix = 'pokemon-go-event-calendar-';
-const cacheName = cachePrefix + 'v9';
+const cacheName = cachePrefix + 'v10';
 const base = new URL(self.registration.scope);
 const index = new URL('index.html', base);
 const mobileIndex = new URL('mobile/index.html', base);
