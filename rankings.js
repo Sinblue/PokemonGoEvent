@@ -5,12 +5,18 @@ window.eventRankings=(()=>{
    ['超級聯盟','#1564af','#ff544b',1],
    ['PvE 團體戰攻擊手'],['極巨對戰攻擊手']
  ];
+ // Only the five badge designs are shared. Each button gets its own SVG and action.
+ const badgeTemplates=[];
  function mark([label,base,accent,count]){
    const icon=document.createElement('span');
    icon.className='rankMark';
-   icon.title=label;
    icon.setAttribute('role','img');
    icon.setAttribute('aria-label',label);
+   icon.setAttribute('aria-hidden','true');
+   if(label==='極巨對戰攻擊手'){
+     icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ad2769"/><path d="M5 17V7l7 7 7-7v10" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.5"/></svg>';
+     return icon;
+   }
    const sword='<path d="M4 3L8 4L18 15L15 18L4 7Z" fill="white"/><path d="M13 19L19 13M17 17L21 21" stroke="#ffcf69" stroke-width="2.5" stroke-linecap="round"/>';
    const shield='<path d="M2 3H22V10Q22 17 12 23Q2 17 2 10Z" fill="'+base+'" stroke="#bac7d5" stroke-width="1.3"/>';
    const stripes=Array.from({length:count},(_,i)=>{
@@ -19,11 +25,42 @@ window.eventRankings=(()=>{
    }).join('');
    icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(count?shield+stripes:
      '<circle cx="12" cy="12" r="12" fill="#116257"/><g transform="translate(2.4 2.4) scale(.8)">'+sword+'<g transform="translate(24 0) scale(-1 1)">'+sword+'</g></g>')+'</svg>';
-   if(label==='極巨對戰攻擊手')icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ad2769"/><path d="M5 17V7l7 7 7-7v10" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.5"/></svg>';
    return icon;
  }
 
  const evolutions={
+   '小拉達（阿羅拉）':'拉達（阿羅拉）',
+   '臭泥（阿羅拉）':'臭臭泥（阿羅拉）',
+   '小拳石（阿羅拉）':'隆隆石（阿羅拉） 隆隆岩（阿羅拉）',
+   '六尾（阿羅拉）':'九尾（阿羅拉）',
+   '喵喵（阿羅拉）':'貓老大（阿羅拉）',
+   '地鼠（阿羅拉）':'三地鼠（阿羅拉）',
+   '木木梟':'投羽梟 狙射樹梟',
+   '火斑喵':'炎熱喵 熾焰咆哮虎',
+   '小篤兒':'喇叭啄鳥 銃嘴大鳥',
+   '貓鼬少':'貓鼬探長',
+   '好勝蟹':'好勝毛蟹',
+   '童偶熊':'穿著熊',
+   '岩狗狗':'鬃岩狼人（白晝） 鬃岩狼人（黑夜） 鬃岩狼人（黃昏）',
+   '偽螳草':'蘭螳花',
+   '膽小蟲':'具甲武者',
+   '強顎雞母蟲':'蟲電寶 鍬農炮蟲',
+   '沙丘娃':'噬沙堡爺',
+   '萌虻':'蝶結萌虻',
+   '泥驢仔':'重泥挽馬',
+   '睡睡菇':'燈罩夜菇',
+   '甜竹竹':'甜舞妮 甜冷美后',
+   '心鱗寶':'鱗甲龍 杖尾鱗甲龍',
+   '皮皮':'皮可西',
+   '走路草':'臭臭花 霸王花 美麗花',
+   '圓絲蛛':'阿利多斯',
+   '夢妖':'夢妖魔',
+   '熊寶寶':'圈圈熊 月月熊',
+   '溜溜糖球':'雨翅蛾',
+   '小灰怪':'大宇怪',
+   '禿鷹丫頭':'禿鷹娜',
+   '墓仔狗':'墓揚犬',
+   '屬性：空':'銀伴戰獸',
    '卡蒂狗（洗翠）':'風速狗（洗翠）',銅鏡怪:'青銅鐘',傘電蜥:'光電傘蜥',三合一磁怪:'自爆磁怪',
    暗影大岩蛇:'暗影大鋼蛇',暗影迷你龍:'暗影哈克龍 暗影快龍',
    暗影刺球仙人掌:'暗影夢歌仙人掌',暗影好啦魷:'暗影烏賊王',
@@ -172,6 +209,7 @@ window.eventRankings=(()=>{
      }
      dateLine.after(list);
    }
+   if(item.wildNames)item.wildNames.forEach(collect);
    if(extra[item.title])extra[item.title].split(' ').forEach(collect);
    if(!rows.size&&!['spotlight','raidHour'].includes(item.kind))return;
    const trigger=document.createElement('button');
@@ -219,18 +257,15 @@ window.eventRankings=(()=>{
  }
  function rankingTriggers(name,columns,rows){
    return columns.flatMap(i=>{
-     const matches=rows.filter(row=>ranked(row.values[i],i));
-     if(!matches.length)return [];
-     const icon=mark(badges[i]);
+     if(!rows.some(row=>ranked(row.values[i],i)))return [];
+     const icon = badgeTemplates[i] ??= mark(badges[i]);
      const trigger=document.createElement('button');
      trigger.type='button';
      trigger.className='capture-rank-trigger';
      trigger.title=name+' · '+badges[i][0];
      trigger.setAttribute('aria-label',trigger.title);
      trigger.setAttribute('aria-haspopup','dialog');
-     icon.removeAttribute('title');
-     icon.setAttribute('aria-hidden','true');
-     trigger.append(icon);
+     trigger.append(icon.cloneNode(true));
      trigger.onclick=()=>showCaptureRanking(name,columns,rows);
      return [trigger];
    });

@@ -1,4 +1,4 @@
-const dataUpdatedAt = '2026-12-31T20:16:34+08:00';
+const dataUpdatedAt = '2027-01-01T08:08:59+08:00';
 const previous = [
  {title:'五星與超級團體戰輪替',short:'團體戰輪替',raid:true,start:'2026-11-16',end:'2026-11-24',time:'11/16 06:00–11/24（截止時間待確認）',summary:'五星為克雷色利亞、達克萊伊，超級團體戰為超級詛咒娃娃。',community:'GO Hub 11/24 頭目頁列 10:00，11/23 週報與 Leek Duck 個別場次列 22:00。',links:[['GO Hub 11/24 頭目頁','https://pokemongohub.net/post/guide/current-go-raids/'],['GO Hub 11/23 週報','https://pokemongohub.net/post/news/this-week-in-pokemon-go-november-23-29-2026/'],['Leek Duck 五星','https://leekduck.com/events/cresselia-darkrai-in-5-star-raid-battles-november-2026/'],['Leek Duck 超級','https://leekduck.com/events/mega-banette-in-mega-raids-november-2026/'],['捕獲 CP 交叉查詢','https://www.hundo-hunter.com/raids'],['詛咒娃娃 CP','https://pokemongohub.net/post/guide/mega-banette-raid-guide/']],cp:[['克雷色利亞','1555–1633','1944–2041','強風'],['達克萊伊','2048–2136','2560–2671','霧'],['詛咒娃娃','1244–1313','1555–1642','霧']]},
  {title:'Twilight Wishes',short:'Twilight Wishes',start:'2026-11-24',end:'2026-11-30',time:'11/24 10:00 ～ 11/30 20:00',summary:'異色海星星與小灰怪出現機率提高。活動 GO Pass 第 10 級解鎖 2 倍捕捉星塵，豪華版為 3 倍。已解鎖的 GO Pass 獎勵可領到 12/2 20:00。',community:'GO Hub 整理了服裝團體戰陣容，包含日之圍巾太陽伊布與月之圍巾月亮伊布。',links:[['官方公告','https://pokemongo.com/news/twilight-wishes-2026'],['GO Hub 攻略','https://pokemongohub.net/post/event/twilight-wishes-2026/']],raidPending:true},
@@ -225,7 +225,8 @@ const $ = id => document.getElementById(id);
 const dateKey = date => date.toISOString().slice(0,10);
 const parse = key => new Date(key+'T00:00:00Z');
 const add = (date,days) => new Date(date.getTime()+days*86400000);
-const readTaipeiToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
+const taipeiDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'});
+const readTaipeiToday = () => taipeiDate.format(new Date());
 let taipeiToday = readTaipeiToday();
 let anchor = parse(taipeiToday);
 const mobileView = document.documentElement.dataset.layout === 'mobile';
@@ -430,7 +431,8 @@ events.push(
 for(const [start,end,time] of [
  ['2026-12-15','2026-12-21','12/15 10:00–12/21 20:00'],
  ['2027-01-12','2027-01-18','1/12 10:00–1/18 20:00'],
- ['2027-01-26','2027-02-01','1/26 10:00–2/1 20:00']
+ ['2027-01-26','2027-02-01','1/26 10:00–2/1 20:00'],
+ ['2027-02-16','2027-02-21','2/16 10:00–2/21 20:00']
 ]){
  events.push({title:'自選路線限時調查',start,end,kind:'general',time,
   summary:'可從探索、捕捉或對戰選一條路線，各有不同課題與加碼。須在期限前完成課題及領獎，截止時區以領取調查時所在地為準。',
@@ -474,7 +476,9 @@ events.push(
   links:[['官方日期公告',decemberSources.dates],['Leek Duck 場次',leekEvents+'gigantamax-toxtricity-max-battle-day-2027/']]}
 );
 for(const [date,title,kind,time,url] of [
- ['2027-01-30','極致超級團體戰日','general','1/30 14:00–17:00',leekEvents]
+ ['2027-01-30','極致超級團體戰日','general','1/30 14:00–17:00',leekEvents],
+ ['2027-02-06','2 月社群日','communityDay','2/6 14:00–17:00',leekEvents+'february-communityday2027/'],
+ ['2027-02-13','團體戰日','general','2/13 14:00–17:00',leekEvents+'raid-day-february-2027/']
 ]){
  events.push({title,start:date,end:date,kind,time:time+'（Leek Duck，官方時間待確認）',
   summary:'官方已公布日期，主打寶可夢與加碼待公布。',
@@ -540,6 +544,52 @@ for(const [day,lineup] of decemberLineups){
  other:['異色機率比照各寶可夢原本的社群日。','特殊背卡：活動期間有機會遇見帶背卡的寶可夢，付費特殊調查也有背卡遭遇。','限定招式：12/12 09:00–12/13 21:00 進化可取得對應招式，完整對照見官方公告。','同一時段內，以劈斬司令為夥伴擊敗 1 隻惡屬性或鋼屬性團體戰頭目，就能將牠進化成會使用「仆斬」的仆斬將軍。12/13 21:00 恢復原本的進化條件。']
  }});
 }
+// 2027-01-01 核對。每天分開建卡，避免夜場及兩天不同的頭目跨日。
+const alolaUrl='https://pokemongo.com/zh-Hant/gotour/';
+const nullNews='https://pokemongo.com/zh-Hant/news/type-null-and-silvally';
+const habitats=[
+ ['齊樂齊樂修行場','10:00–11:00、14:00–15:00','小拉達（阿羅拉） 臭泥（阿羅拉） 嘎啦嘎啦（阿羅拉） 木木梟 火斑喵 球球海獅 小篤兒 貓鼬少 好勝蟹 童偶熊 投擲猴 樹枕尾熊'],
+ ['可拉魯岩礁','11:00–12:00、15:00–16:00','小拳石（阿羅拉） 嘎啦嘎啦（阿羅拉） 木木梟 火斑喵 球球海獅 岩狗狗 好壞星 滴蛛 偽螳草 膽小蟲 磨牙彩皮魚'],
+ ['芙哇芙哇市集','12:00–13:00、16:00–17:00','雷丘（阿羅拉） 穿山鼠（阿羅拉） 六尾（阿羅拉） 喵喵（阿羅拉） 木木梟 火斑喵 球球海獅 強顎雞母蟲 沙丘娃 托戈德瑪爾 謎擬Ｑ'],
+ ['衝浪小屋','13:00–14:00、17:00–18:00','雷丘（阿羅拉） 地鼠（阿羅拉） 椰蛋樹（阿羅拉） 木木梟 火斑喵 球球海獅 萌虻 泥驢仔 睡睡菇 甜竹竹 智揮猩 心鱗寶']
+];
+const tourDays=[];
+function tourDay(day,label,short,hours,summary,sections,wildNames,bossIds,links){
+ const date='2027-02-'+day;
+ const item={title:'GO Tour：阿羅拉地區 – '+label+'｜2/'+day,mobileShortName:short,start:date,end:date,
+  kind:'general',time:'2/'+day+' '+hours,summary,sections,wildNames:[...new Set(wildNames)],bossIds,links};
+ tourDays.push(item);
+ events.push(item);
+}
+const nightWild='小拉達（阿羅拉） 皮皮 走路草 圓絲蛛 夢妖 熊寶寶 溜溜糖球 月石 小灰怪 禿鷹丫頭 岩狗狗 睡睡菇 墓仔狗';
+const nightRare='月亮伊布 未知圖騰';
+for(const day of [19,20,21,27,28]){
+ const local=day<22;
+ const lastBoss=day===27?'露奈雅拉':'索爾迦雷歐';
+ const wild=habitats.map(([name,hours,list])=>name+(local?'':' '+hours)+'：'+list.replaceAll(' ','、'));
+ if(local)wild.push('各區還可能遇見老翁龍、破破舵輪。');
+ wild.push('運氣好時有機會遇見異色寶可夢。');
+ tourDay(day,local?'高雄':'全球',local?'高雄白天':'全球巡迴',local?'09:00–17:00':'10:00–18:00',
+  local?'限當日持票者。愛河灣與駁二藝術特區可探索四個棲息地，高雄市區也能遇見各區寶可夢。':'全台免費參加，四個棲息地逐時輪替。',{
+   debut:['屬性：空可透過傳說團體戰取得，有機會遇見異色。設為夥伴獲得 20 顆心心後，花 50 顆糖果進化為銀伴戰獸。記憶碟可改變銀伴戰獸的屬性。'],
+   shiny:local?['長期調查可遇見異色毒貝比，10 公里蛋有機會孵出異色花療環環。']:[],
+   bonuses:local?['當日高雄市區異色機率提高、孵蛋距離減半、特殊交換最多 6 次、交換星塵減半，轉道館最多 9 張團體戰入場券。']:
+    ['全天特殊交換最多 6 次，交換星塵減半。薰香可吸引四位卡璞。','持票者活動時段異色機率提高、薰香時間加倍。全天轉道館最多 9 張免費團體戰入場券，皮卡丘、蛋蛋、卡拉卡拉可進化為阿羅拉形態。'],
+   wild,raids:local?['三星：拳海參。傳說：屬性：空、索爾迦雷歐、露奈雅拉。']:
+    ['一星：皮卡丘（阿羅拉帽子、針織帽、漁夫帽、草帽）。','傳說：屬性：空、卡璞・鳴鳴、卡璞・蝶蝶、卡璞・哞哞、卡璞・鰭鰭、'+lastBoss+'。'],
+   other:local?['會場限時調查須於當日 17:00 前完成並領獎。']:['持票者可於 2/27 10:00 至 2/28 17:59 領取太陽或月亮分歧限時調查。']
+  },habitats.flatMap(h=>h[2].split(' ')).concat(local?['老翁龍','破破舵輪']:[]),
+  local?[771,772,791,792]:[25,772,785,786,787,788,day===27?792:791],
+  [['官方活動內容',alolaUrl+(local?'kaohsiung/gameplay':'global')],['屬性：空與銀伴戰獸',nullNews],...(local?[['高雄入場時段',alolaUrl+'kaohsiung']]:[])]);
+ if(local)tourDay(day,'高雄究極之夜','究極之夜','17:00–19:00','愛河灣與駁二藝術特區。需另購當日究極之夜加值入場券。',{
+  bonuses:['完成團體戰額外獲得 5,000 XP，捕捉糖果 ×2。'],
+  wild:[nightWild.replaceAll(' ','、'),'還可能遇見月亮伊布與未知圖騰（A、L、R、T、U）。運氣好時有機會遇見異色。'],
+  raids:['傳說團體戰輪流登場：虛吾伊德、爆肌蚊、費洛美螂、電束木、鐵火輝夜、紙御劍、惡食大王、壘磊石、砰頭小丑。'],
+  other:['特定究極異獸登場時會開放短期限時調查，可獲特級對戰入場券與糖果。']
+ },(nightWild+' '+nightRare).split(' '),[793,794,795,796,797,798,799,805,806],[['官方究極之夜',alolaUrl+'kaohsiung/ultra-night']]);
+}
+events.push({title:'屬性：空特殊調查開放',start:'2027-02-22',end:'2027-02-22',kind:'general',time:'2/22 10:00 起',
+ summary:'全體訓練家可透過特殊調查遇見屬性：空，依分支獲得草、火或水屬性的記憶碟碎片。此處只標示開放日。',links:[['官方全球活動',alolaUrl+'global']]});
 for(const item of events){
  if(['索羅亞社群日','駒刀小兵社群日'].includes(item.title))item.kind='communityDay';
  if(item.kind==='communityDay')item.color='community-day';
@@ -574,7 +624,7 @@ const groupOf=item=>item.tier||item.kind||'general';
 const presetHiddenGroups={'':["s5","low"],all:[]};
 const hiddenGroups=new Set(presetHiddenGroups['']);
 const customOption=new Option('自訂分類','custom');
-const singleFilter=()=>filter.value in presetHiddenGroups||filter.value===customOption.value?'':filter.value;
+const singleFilter=(value=filter.value)=>value in presetHiddenGroups||value===customOption.value?'':value;
 function syncCategories(){
  for(const control of $('category-toggles').querySelectorAll('button[data-group]')){
   control.setAttribute('aria-pressed',String(!hiddenGroups.has(control.dataset.group)));
@@ -603,10 +653,17 @@ $('category-toggles').onclick=event=>{
 };
 // These filters show their group while selected, without changing the toggles.
 const filterGroups={s5:'s5',three:'low',one:'low'};
-const overrideHint=()=>hiddenGroups.has(filterGroups[filter.value])
- ?'<p class="muted">暫時顯示'+categories[filter.value]+'，分類開關不變。</p>':'';
-const visible=item=>(!hiddenGroups.has(groupOf(item))||filterGroups[filter.value]===groupOf(item))&&
- (!singleFilter()||groupOf(item)===filter.value||Boolean(item.bosses?.[filter.value]));
+const overrideHint=(value=filter.value)=>hiddenGroups.has(filterGroups[value])
+ ?'<p class="muted">暫時顯示'+categories[value]+'，分類開關不變。</p>':'';
+function visible(item,single=singleFilter()){
+ const group=groupOf(item);
+ return (!hiddenGroups.has(group)||filterGroups[single]===group)&&
+  (!single||group===single||Boolean(item.bosses?.[single]));
+}
+function visibleEvents(first,last){
+ const single=singleFilter();
+ return orderedEvents.filter(({item})=>item.start<=last&&item.end>=first&&visible(item,single));
+}
 
 const range=item=>item.time||label(parse(item.start))+(item.start===item.end?'':'–'+label(parse(item.end)));
 const mobileMonthName=item=>item.tier==='low' ? (item.stripName||item.title) : item.title;
@@ -619,9 +676,10 @@ function button(item,index,extra='',style='',agenda=false){
  const name = compact ? mobileMonthName(item) : (item.stripName||item.title);
  const badge=!compact && item.tier&&item.tier!=='low'?'<span class="tier">'+tierLabels[item.tier]+'</span>':'';
  const caption = compact ? '<span class="phone-event-label">'+mobileMonthLabel(name,item)+'</span>' : name;
- return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+range(item)+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+range(item)+'">'+badge+caption+(agenda?' · '+range(item):'')+'</button>';
+ const time=range(item);
+ return '<button class="event '+(item.raid?'raid ':'')+(item.color||'general')+extra+'" data-event="'+index+'" style="'+style+'" title="'+name+' · '+time+'" aria-label="'+(item.tier?(categories[item.tier]||'三星與一星團體戰')+'，':'')+name+'，'+time+'">'+badge+caption+(agenda?' · '+time:'')+'</button>';
 }
-function weekRow(start,month){
+function weekRow(start,month,items){
  const dates=Array.from({length:7},(_,i)=>add(start,i));
  const keys=dates.map(dateKey);
  const heads=dates.map((date,i)=>{
@@ -637,8 +695,9 @@ function weekRow(start,month){
  const lanes=[];
  let previousGroup;
  let firstLane=0;
- const bars=orderedEvents.map(({item,index})=>{
-  if(!visible(item)||item.end<keys[0]||item.start>keys[6])return '';
+ const bars=[];
+ for(const {item,index} of items??visibleEvents(keys[0],keys[6])){
+  if(item.end<keys[0]||item.start>keys[6])continue;
   const from=item.start<keys[0]?0:keys.indexOf(item.start);
   const to=item.end>keys[6]?6:keys.indexOf(item.end);
   const mask=((1<<(to-from+1))-1)<<from;
@@ -647,60 +706,61 @@ function weekRow(start,month){
    firstLane=lanes.length;
    previousGroup=group;
   }
-  let lane=lanes.findIndex((occupied,index)=>index>=firstLane&&!(occupied&mask));
-  if(lane<0){lane=lanes.length;lanes.push(0);}
+  let lane=firstLane;
+  while(lane<lanes.length && (lanes[lane]&mask))lane++;
+  if(lane===lanes.length)lanes.push(0);
   lanes[lane]|=mask;
-  return button(item,index,' span'+(item.start<keys[0]?' left':'')+(item.end>keys[6]?' right':''),'grid-column:'+(from+1)+' / '+(to+2)+';grid-row:'+(lane+2));
- }).join('');
+  bars.push(button(item,index,' span'+(item.start<keys[0]?' left':'')+(item.end>keys[6]?' right':''),'grid-column:'+(from+1)+' / '+(to+2)+';grid-row:'+(lane+2)));
+ }
  const todayIndex=keys.indexOf(taipeiToday);
  const highlight=todayIndex>=0
   ? '<div class="today-column" aria-hidden="true" style="grid-column:'+(todayIndex+1)+' / '+(todayIndex+2)+'"></div>'
   : '';
- return '<div class="week-row">'+heads+bars+highlight+'</div>';
+ return '<div class="week-row">'+heads+bars.join('')+highlight+'</div>';
 }
 const syncWeekdays=()=>{$('weekday-header').scrollLeft=$('calendar').scrollLeft;};
 $('calendar').onscroll=syncWeekdays;
 function render(){
  $('weekday-header').hidden=mode!=='month';
  for(const view of ['month','week']) $(view).setAttribute('aria-pressed',String(mode===view));
- const year=anchor.getUTCFullYear(),month=anchor.getUTCMonth();
  if(mode==='week'){
   const end=add(anchor,6);
   $('period').textContent=label(anchor)+'～'+label(end);
-  const items=orderedEvents.filter(({item})=>visible(item)&&item.start<=dateKey(end)&&item.end>=dateKey(anchor));
-  $('calendar').innerHTML=items.length?'<ul class="agenda">'+items.map(({item,index})=>'<li>'+button(item,index,'','',true)+'</li>').join('')+'</ul>':'<p class="muted">這段日期沒有符合的活動。</p>';
-  $('calendar').insertAdjacentHTML('afterbegin',overrideHint());
+  const items=visibleEvents(dateKey(anchor),dateKey(end));
+  const agenda=items.length?'<ul class="agenda">'+items.map(({item,index})=>'<li>'+button(item,index,'','',true)+'</li>').join('')+'</ul>':'<p class="muted">這段日期沒有符合的活動。</p>';
+  $('calendar').innerHTML=overrideHint()+agenda;
   return;
  }
  if (mobileView) {
   renderMobileMonth();
   return;
  }
- $('period').textContent=year+' 年 '+(month+1)+' 月';
- const first=new Date(Date.UTC(year,month,1));
- const firstOffset=(first.getUTCDay()+6)%7;
- const start=add(first,-firstOffset);
- const days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
- $('calendar').innerHTML=monthHint(year,month)+'<div class="grid">'+Array.from({length:Math.ceil((firstOffset+days)/7)},(_,i)=>weekRow(add(start,i*7),month)).join('')+'</div>';
+ renderMonth('<div class="grid">');
  syncWeekdays();
 }
 function renderMobileMonth() {
+ renderMonth('<div class="phone-month" style="touch-action:pan-y pinch-zoom">');
+ fitMobileMonthNames(true);
+}
+function renderMonth(wrapper) {
  const year = anchor.getUTCFullYear(), month = anchor.getUTCMonth();
  const first = new Date(Date.UTC(year, month, 1));
  const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
  $('period').textContent = year+' 年 '+(month+1)+' 月';
  const offset = (first.getUTCDay()+6)%7;
  const firstWeek=add(first,-offset);
- const weeks=Array.from({length:Math.ceil((offset+count)/7)},(_,i)=>weekRow(add(firstWeek,7*i),month));
- $('calendar').innerHTML = monthHint(year,month)+'<div class="phone-month" style="touch-action:pan-y pinch-zoom">'+weeks.join('')+'</div>';
- fitMobileMonthNames();
+ const weekCount=Math.ceil((offset+count)/7);
+ // The grid includes adjacent months. The empty-month message only counts this month.
+ const items=visibleEvents(dateKey(firstWeek),dateKey(add(firstWeek,weekCount*7-1)));
+ const weeks=Array.from({length:weekCount},(_,i)=>weekRow(add(firstWeek,7*i),month,items));
+ $('calendar').innerHTML = monthHint(year,month,items)+wrapper+weeks.join('')+'</div>';
 }
 let calendarStale=false;
 const calendarHidden=()=>$('calendar').closest('main').hidden;
-function monthHint(year,month){
+function monthHint(year,month,items){
  const first=dateKey(new Date(Date.UTC(year,month,1)));
  const last=dateKey(new Date(Date.UTC(year,month+1,0)));
- const found=orderedEvents.some(({item})=>visible(item)&&item.start<=last&&item.end>=first);
+ const found=(items??visibleEvents(first,last)).some(({item})=>item.start<=last&&item.end>=first);
  return overrideHint()+(found?'':'<p class="muted">這個月沒有符合的活動。</p>');
 }
 function rerenderInPlace(){
@@ -728,38 +788,44 @@ function refreshToday(){
  flushCalendar();
 }
 // Call after unhiding the calendar. The caller restores focus and scroll afterwards.
-function resumeCalendar(){
+function resumeCalendar(namesStillFit=false){
  const next=readTaipeiToday();
  if(!calendarStale&&next===taipeiToday){
-  fitMobileMonthNames();
+  if(!namesStillFit)fitMobileMonthNames();
   return;
  }
  taipeiToday=next;
  calendarStale=false;
  render();
 }
-function fitMobileMonthNames() {
- if(calendarHidden())return;
- const labels = [...$('calendar').querySelectorAll('.phone-event-label')];
- for (const label of labels) {
-  const item = events[Number(label.parentElement.dataset.event)];
-  label.textContent = mobileMonthLabel(mobileMonthName(item),item);
-  label.classList.add('measuring');
- }
- const clippedLabels = labels.filter(label=>label.scrollWidth>label.clientWidth);
- for (const label of labels) label.classList.remove('measuring');
- for (const label of clippedLabels) {
-  const item = events[Number(label.parentElement.dataset.event)];
-  const name = mobileMonthName(item);
-  const shortForm = name
+function mobileShortLabel(name,item) {
+ const shortForm = name
    .replace(/^(超極巨)(?:化)?(.+)極巨對戰日$/u, '$1$2')
    .replace(/^(.+)極致超級團體戰日$/u, '超級$1')
    .replace(/^極巨化/u, '極巨');
-  const shortName = item.mobileShortName || (shortForm!==name ? shortForm : (item.stripName || item.short || name));
-  label.textContent = mobileMonthLabel(shortName,item);
+ const shortName = item.mobileShortName || (shortForm!==name ? shortForm : (item.stripName || item.short || name));
+ return mobileMonthLabel(shortName,item);
+}
+function fitMobileMonthNames(fresh=false) {
+ if(!mobileView || calendarHidden())return;
+ const labels = [...$('calendar').querySelectorAll('.phone-event-label')];
+ // Fresh buttons already contain the full name. Existing bars may be shortened.
+ for (const label of labels) {
+  if(!fresh){
+   const item = events[Number(label.parentElement.dataset.event)];
+   label.textContent = mobileMonthLabel(mobileMonthName(item),item);
+  }
+  label.classList.add('measuring');
+ }
+ // Read all widths together before changing any labels back to two lines.
+ const clipped = labels.filter(label=>label.scrollWidth>label.clientWidth);
+ for (const label of labels) label.classList.remove('measuring');
+ for (const label of clipped) {
+  const item = events[Number(label.parentElement.dataset.event)];
+  label.textContent = mobileShortLabel(mobileMonthName(item),item);
  }
 }
-if (mobileView) window.addEventListener('resize',fitMobileMonthNames);
+if (mobileView) window.addEventListener('resize',()=>fitMobileMonthNames());
 window.addEventListener('pageshow',refreshToday);
 document.addEventListener('visibilitychange',refreshToday);
 $('detail').addEventListener('close',flushCalendar);
@@ -877,7 +943,28 @@ const shadowLowCP=[
 ].map(([name,lv20,lv25,weather,cp20,cp25])=>({
  ...addCP(name,lv20,lv25,weather,currentRaids),purifyCP:{lv20:cp20,lv25:cp25}
 }));
+const tourCP={
+ 25:addCP('阿羅拉帽飾的皮卡丘','493–536','616–670','下雨',hub+'25/iv-chart'),
+ 771:addCP('拳海參','729–784','912–980','下雨',hub+'771/iv-chart'),
+ 772:addCP('屬性：空','1449–1522','1812–1903','局部多雲',hub+'772/iv-chart'),
+ 785:addCP('卡璞・鳴鳴','1730–1810','2162–2263','下雨／陰天',hub+'785/iv-chart'),
+ 786:addCP('卡璞・蝶蝶','1912–1996','2390–2496','強風／陰天',hub+'786/iv-chart'),
+ 787:addCP('卡璞・哞哞','1870–1953','2338–2442','晴天／陰天',hub+'787/iv-chart'),
+ 788:addCP('卡璞・鰭鰭','1556–1632','1946–2041','下雨／陰天',hub+'788/iv-chart'),
+ 791:addCP('索爾迦雷歐','2219–2310','2774–2887','強風／下雪',hub+'791/iv-chart'),
+ 792:addCP('露奈雅拉','2219–2310','2774–2887','強風／霧',hub+'792/iv-chart'),
+ 793:addCP('虛吾伊德','2167–2256','2709–2821','局部多雲／陰天',hub+'793/iv-chart'),
+ 794:addCP('爆肌蚊','1894–1977','2368–2472','下雨／陰天',hub+'794/iv-chart'),
+ 795:addCP('費洛美螂','1538–1624','1922–2030','下雨／陰天',hub+'795/iv-chart'),
+ 796:addCP('電束木','2155–2249','2695–2812','下雨',hub+'796/iv-chart'),
+ 797:addCP('鐵火輝夜','1694–1772','2117–2216','下雪／強風',hub+'797/iv-chart'),
+ 798:addCP('紙御劍','2010–2101','2512–2626','晴天／下雪',hub+'798/iv-chart'),
+ 799:addCP('惡食大王','1565–1650','1956–2062','霧／強風',hub+'799/iv-chart'),
+ 805:addCP('壘磊石','1799–1882','2249–2353','局部多雲／下雪',hub+'805/iv-chart'),
+ 806:addCP('砰頭小丑','1797–1884','2246–2355','晴天／霧',hub+'806/iv-chart'),
+};
 const tables={
+ ...Object.fromEntries(tourDays.map(item=>[item.title,item.bossIds.map(id=>tourCP[id])])),
  '雪妖女極致超級團體戰日':[addCP('雪妖女','1102–1166','1377–1457','下雪／霧',hub+'478/iv-chart')],
  '出門釣魚中':[
   addCP('米立龍（平挺姿勢）','1494–1569','1868–1962','下雨／強風',hub+'978-Stretchy_Form/iv-chart'),

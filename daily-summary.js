@@ -20,6 +20,7 @@
 
  // Only encounters from active gameplay. Reward encounters stay in their activity details.
  const wildEncounters = {
+  ...Object.fromEntries(tourDays.map(item=>[item.title,item.wildNames])),
   '12 月社群日｜12/12': ['六尾','六尾（阿羅拉）','敲音猴','炎兔兒','愛吃豚','小鍛匠','波加曼'],
   '12 月社群日｜12/13': ['索羅亞','駒刀小兵','淚眼蜥','偷兒狐','涼脊龍','圓陸鯊','單首龍'],
   // The sources for these two showers do not state a core colour.
@@ -167,8 +168,19 @@
   heading.focus({preventScroll:true});
  }
 
+ // Only compare text metrics when leaving and returning to the same mobile grid.
+ function mobileLayout() {
+  if(!mobileView)return null;
+  const month = $('calendar').querySelector('.phone-month');
+  const label = month?.querySelector('.phone-event-label');
+  if(!label)return null;
+  const text = getComputedStyle(label);
+  return [window.innerWidth,window.innerHeight,window.devicePixelRatio,month.getBoundingClientRect().width,
+   text.fontFamily,text.fontSize,text.fontWeight,text.letterSpacing,text.wordSpacing].join('|');
+ }
+
  function open(trigger) {
-  previousView = {trigger,y:window.scrollY,x:$('calendar').scrollLeft};
+  previousView = {trigger,y:window.scrollY,x:$('calendar').scrollLeft,layout:mobileLayout()};
   history.pushState({dailySummary:true},'', '#day='+trigger.dataset.day);
   showSummary(trigger.dataset.day);
  }
@@ -181,7 +193,8 @@
   if(summary.hidden) return;
   summary.hidden = true;
   calendar.hidden = false;
-  resumeCalendar();
+  const sameLayout = previousView?.trigger.isConnected && previousView.layout===mobileLayout();
+  resumeCalendar(sameLayout);
   if(previousView) {
    // The calendar may have been redrawn, so look up the current day button.
    $('calendar').querySelector('[data-day="'+previousView.trigger.dataset.day+'"]')?.focus({preventScroll:true});
