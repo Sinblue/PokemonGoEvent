@@ -16,6 +16,9 @@
   --accent: #b7bbff;
   --success: #8ad9bc;
   --rank: #89cfff;
+  --rank-button-bg: #3b4465;
+  --rank-button-ink: #dee5ff;
+  --rank-button-edge: #535f88;
   --today: rgb(101 83 37 / 40%);
   --table-head: #1e3b34;
   --switch-off: #4e4e58;
@@ -56,6 +59,9 @@
   --accent: #484cb5;
   --success: #12674f;
   --rank: #0367a1;
+  --rank-button-bg: #dfe7fc;
+  --rank-button-ink: #334783;
+  --rank-button-edge: #c5d0f2;
   --today: rgb(255 246 203 / 70%);
   --table-head: #e4f3ec;
   --switch-off: #b3b4bf;
@@ -507,8 +513,9 @@ dialog form button::after { transform: rotate(-45deg); }
   border: 0;
   min-height: 48px;
   margin-block: 12px 16px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--rank-button-bg);
+  color: var(--rank-button-ink);
+  box-shadow: inset 0 0 0 1px var(--rank-button-edge);
 }
 #viewRanks span { font-size: 14px; font-weight: 550; }
 #backDetail { margin-top: -6px; }
@@ -629,7 +636,7 @@ tbody tr + tr > * { border-top: 1px solid var(--line); }
   #prev:hover, #next:hover { background: var(--hover); color: var(--ink); }
   .segmented > :is(button, label):hover { color: var(--ink); }
   .event:hover { background: color-mix(in srgb, var(--fill) 89%, var(--tone)); }
-  #viewRanks:hover { box-shadow: var(--float); }
+  #viewRanks:hover { box-shadow: inset 0 0 0 1px var(--rank-button-edge), var(--float); }
   .summary-activity-link:hover, a:hover { text-decoration-thickness: 2px; }
   [aria-current="date"] .summary-date:hover, .phone-date[aria-current="date"]:hover { background: #1c735a; color: white; }
   tbody tr:hover { background: var(--hover); }
